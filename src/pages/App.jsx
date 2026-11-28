@@ -3,17 +3,17 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { FaArrowUp, FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import { IoLogoInstagram, IoMdMail, IoLogoJavascript } from 'react-icons/io'
-import Qualification from './Qualification'
-import Work from './Work'
-import ContactUs from './Contact'
-import Technology from './Technology'
-import Header from './Header'
-import Loader from './Loader'
-import FluidCursor from './FluidCursor'
-import Gallery from './Gallery'
-import Hero from './Hero'
+import Qualification from '../shared/components/Qualification'
+import Work from '../shared/components/Work'
+import ContactUs from '../shared/components/Contact'
+import Technology from '../shared/components/Technology'
+import Header from '../shared/components/Header'
+import Loader from '../shared/components/Loader'
+import FluidCursor from '../shared/components/FluidCursor'
+import Gallery from '../shared/components/Gallery'
+import Hero from '../shared/components/Hero'
 
-import SmoothScroll from './SmoothScroll/SmoothScroll'
+import SmoothScroll from '../shared/components/SmoothScroll/SmoothScroll'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -66,7 +66,7 @@ const ArrowUpRight = ({ className }) => (
   </svg>
 )
 
-function App() {
+function App () {
   const [text, setText] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [pageReady, setPageReady] = useState(false)
@@ -440,7 +440,7 @@ function App() {
       {/* ------------------------------------------------
           SEO
       ------------------------------------------------ */}
-{/* ------------------------------------------------
+      {/* ------------------------------------------------
           LOADER
       ------------------------------------------------ */}
 

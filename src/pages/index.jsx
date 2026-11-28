@@ -1,7 +1,7 @@
 import Head from 'next/head'
-import App from '../shared/components/App'
+import App from './App'
 
-export default function Home() {
+export default function Home () {
   return (
     <>
       <Head>
