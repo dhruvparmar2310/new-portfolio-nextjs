@@ -3,10 +3,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faExpand, faXmark, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons'
-const img6 = '/assets/images/gallery/img-6.jpg'
-const img8 = '/assets/images/gallery/img-17.jpg'
+const img6 = '/assets/images/gallery/img-18.jpeg'
+const img8 = '/assets/images/gallery/img-20.jpeg'
 const img9 = '/assets/images/gallery/img-16.png'
-const img10 = '/assets/images/gallery/img-10.jpg'
+const img10 = '/assets/images/gallery/img-19.jpeg'
 const img12 = '/assets/images/gallery/img-12.jpg'
 const img13 = '/assets/images/gallery/profile-2.jpeg'
 const img14 = '/assets/images/gallery/profile-3.jpeg'
@@ -22,8 +22,8 @@ const images = [
   { src: img14, label: 'Quiet Luxury' },
   { src: img6, label: "Nature's Golden Embrace" },
   { src: img13, label: 'Wedding Day Charm' },
-  { src: img8, label: 'Traveling Vibe' },
-  { src: img10, label: 'Night Chronicles' }
+  { src: img8, label: 'Professional Charm' },
+  { src: img10, label: 'Traveling Vibe' }
 ]
 
 const Gallery = () => {

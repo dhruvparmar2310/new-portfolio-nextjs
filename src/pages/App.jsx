@@ -16,6 +16,7 @@ import Hero from '../shared/components/Hero'
 import SmoothScroll from '../shared/components/SmoothScroll/SmoothScroll'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Footer from '@/shared/components/Footer'
 
 const logo = '/assets/images/gallery/img-18.jpeg'
 const aboutImg = '/assets/images/gallery/profile-3.jpeg'
@@ -553,31 +554,7 @@ function App () {
             {/* =================================================
                 FOOTER
             ================================================= */}
-            <footer className='footer'>
-              <div className='footer-bg'>
-                {/* Back to top, sits on the vibranium line */}
-                <button type='button' className='footer-top' onClick={scrollToTop} aria-label='Back to top'>
-                  <FaArrowUp />
-                </button>
-
-                <div className='footer-container container'>
-                  <div className='footer-brand'>
-                    <span className='footer-name'>Dhruv Parmar</span>
-                    <p className='footer-copy'>Copyright &#169; {currentYear}. All rights reserved.</p>
-                  </div>
-
-                  <div className='footer-socials'>
-                    {SOCIALS.map(({ href, title, Icon }) => (
-                      <div className='social-wrap' key={href}>
-                        <a href={href} title={title} aria-label={title} target='_blank' className='social-link' rel='noreferrer'>
-                          <Icon />
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </footer>
+            <Footer scrollToTop={scrollToTop} socials={SOCIALS} currentYear={currentYear} />
           </SmoothScroll>
         </main>
       </div>
