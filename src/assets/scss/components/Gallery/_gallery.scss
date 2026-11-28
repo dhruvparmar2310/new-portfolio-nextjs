@@ -1,0 +1,444 @@
+// Black Panther / vibranium direction, matching the other sections:
+// chamfered photo frames, claw marks, hex controls, a caption slab on hover,
+// and a full-screen viewer with keyboard navigation.
+
+$cut: 20px;
+
+@keyframes lbIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lbFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.gallery-section {
+    --g-rgb: var(--skin-color-rgb, 111, 66, 193);
+
+    position: relative;
+
+    // Soft vibranium glow behind the masonry (same asset as the other sections)
+    &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 70%;
+        position: absolute;
+        top: 20%;
+        left: 0;
+        transform: scale(1.6);
+        z-index: -1 !important;
+        background-image: url('../../../../../public/assets/images/bbblurry-1.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: brightness(60%);
+        pointer-events: none;
+    }
+
+    // Tagline flanked by vibranium lines and diamonds
+    p,
+    .gallery-tagline {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        text-align: center;
+        font-size: var(--h3-font-size);
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 0 1 90px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--g-rgb), 0.9));
+        }
+
+        &::after {
+            background: linear-gradient(270deg, transparent, rgba(var(--g-rgb), 0.9));
+        }
+    }
+
+    .gallery {
+        column-count: 3;
+        column-gap: 1.1rem;
+        padding: 2rem 1rem;
+
+        @media (max-width: 992px) {
+            column-count: 2;
+        }
+
+        @media (max-width: 600px) {
+            column-count: 2;
+        }
+    }
+
+    /* ---------- Frame: chamfered with gradient edge ---------- */
+    .item {
+        position: relative;
+        break-inside: avoid;
+        margin-bottom: 1.1rem;
+        padding: 1px;
+        background: linear-gradient(
+            135deg,
+            rgba(var(--g-rgb), 0.55),
+            rgba(255, 255, 255, 0.06) 45%,
+            rgba(var(--g-rgb), 0.3)
+        );
+        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+        transition: background 0.4s ease;
+
+        &:hover,
+        &:focus-within {
+            background: linear-gradient(135deg, var(--skin-color), rgba(255, 255, 255, 0.14) 45%, var(--skin-color));
+
+            img { transform: scale(1.05); filter: brightness(1) saturate(1.05); }
+            .item-claw { transform: translate(-8px, 8px); opacity: 1; }
+            .item-btn::after { opacity: 1; }
+            .item-zoom { opacity: 1; transform: translateY(0); }
+
+            .hover-popup {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    .item-btn {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        overflow: hidden;
+        background: #0b0b13;
+        cursor: zoom-in;
+        text-align: left;
+        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+
+        &:focus-visible {
+            outline: 2px solid var(--skin-color);
+            outline-offset: -4px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+            filter: brightness(0.9) saturate(1);
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+
+        // dark vignette so the caption stays readable
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 45%, rgba(8, 8, 14, 0.88) 100%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+    }
+
+    // Panther claw marks
+    .item-claw {
+        position: absolute;
+        top: -10px;
+        right: 12px;
+        z-index: 1;
+        width: 88px;
+        height: 88px;
+        background: repeating-linear-gradient(
+            115deg,
+            transparent 0 12px,
+            rgba(var(--g-rgb), 0.65) 12px 14px,
+            transparent 14px 26px
+        );
+        -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
+        mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
+        opacity: 0;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+        pointer-events: none;
+    }
+
+    // Hex expand badge
+    .item-zoom {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        z-index: 2;
+        width: 40px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        font-size: 0.85rem;
+        color: #fff;
+        background: rgba(var(--g-rgb), 0.55);
+        clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+        pointer-events: none;
+
+        svg {
+            font-size: 0.85rem;
+            width: 0.85rem;
+            height: 0.85rem;
+        }
+    }
+
+    // Caption slab (same class name as before)
+    .hover-popup {
+        position: absolute;
+        left: 14px;
+        right: 34px;
+        bottom: 14px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 0.98rem;
+        font-weight: 600;
+        line-height: 1.25;
+        border-radius: 0;
+        white-space: normal;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        pointer-events: none;
+
+        // diamond marker
+        &::before {
+            content: '';
+            flex: 0 0 8px;
+            height: 8px;
+            transform: rotate(45deg);
+            background: var(--skin-color);
+            box-shadow: 0 0 10px rgba(var(--g-rgb), 0.9);
+        }
+    }
+}
+
+// Touch screens have no hover, so keep captions visible
+@media (hover: none) {
+    .gallery-section {
+        .item-btn::after { opacity: 1; }
+
+        .hover-popup {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+/* ---------- Light theme ---------- */
+body.light {
+    .gallery-section {
+        background: #fff;
+
+        p,
+        .gallery-tagline { color: #000; }
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 576px) {
+    .gallery-section {
+        p,
+        .gallery-tagline {
+            font-size: var(--normal-font-size);
+            margin: 0;
+            gap: 12px;
+
+            &::before,
+            &::after { flex-basis: 40px; }
+        }
+
+        .gallery {
+            padding: 2rem 0;
+            column-gap: 10px;
+
+            .item {
+                margin-bottom: 10px !important;
+                --cut-sm: 12px;
+                clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+
+                .item-btn {
+                    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+                }
+
+                .item-zoom { display: none; }
+
+                .hover-popup {
+                    font-size: 12px;
+                    left: 10px;
+                    right: 16px;
+                    bottom: 8px;
+                    gap: 6px;
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Lightbox (rendered in a portal on <body>) ---------- */
+.gallery-lightbox {
+    --g-rgb: var(--skin-color-rgb, 111, 66, 193);
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    background:
+        radial-gradient(800px circle at 50% 0%, rgba(var(--g-rgb), 0.22), transparent 60%),
+        rgba(6, 6, 12, 0.94);
+    backdrop-filter: blur(10px);
+    animation: lbFade 0.3s ease both;
+
+    .lb-stage {
+        position: relative;
+        margin: 0;
+        max-width: min(1100px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .lb-frame {
+        padding: 1px;
+        background: linear-gradient(135deg, var(--skin-color), rgba(255, 255, 255, 0.08) 45%, rgba(var(--g-rgb), 0.5));
+        clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    }
+
+    .lb-img {
+        display: block;
+        max-width: 100%;
+        max-height: 74vh;
+        margin: 0 auto;
+        object-fit: contain;
+        background: #0b0b13;
+        clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+        animation: lbIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lb-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 6px;
+        color: #fff;
+
+        .lb-title {
+            position: relative;
+            padding-left: 20px;
+            font-size: 1.15rem;
+            font-weight: 600;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 2px;
+                top: 50%;
+                width: 8px;
+                height: 8px;
+                margin-top: -4px;
+                transform: rotate(45deg);
+                background: var(--skin-color);
+                box-shadow: 0 0 10px rgba(var(--g-rgb), 0.9);
+            }
+        }
+
+        .lb-count {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #9a9aa6;
+            white-space: nowrap;
+        }
+    }
+
+    // Hex controls
+    .lb-nav,
+    .lb-close {
+        flex: 0 0 auto;
+        width: 52px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        padding: 0;
+        color: #fff;
+        font-size: 1.05rem;
+        cursor: pointer;
+        background: rgba(var(--g-rgb), 0.35);
+        clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+        transition: background 0.3s ease, transform 0.3s ease;
+
+        &:hover { background: var(--skin-color); }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -6px;
+            background: var(--skin-color);
+        }
+
+        svg {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+    }
+
+    .lb-prev:hover { transform: translateX(-3px); }
+    .lb-next:hover { transform: translateX(3px); }
+
+    .lb-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 2;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .gallery-lightbox {
+        flex-direction: column;
+        padding: 72px 14px 20px;
+
+        // arrows sit under the image on small screens
+        .lb-stage { order: 1; width: 100%; }
+        .lb-prev { order: 2; position: absolute; bottom: 20px; left: 24px; }
+        .lb-next { order: 2; position: absolute; bottom: 20px; right: 24px; }
+
+        .lb-nav { width: 46px; height: 52px; }
+        .lb-close { top: 14px; right: 14px; width: 46px; height: 52px; }
+        .lb-img { max-height: 62vh; }
+        .lb-caption { padding-bottom: 64px; }
+        .lb-caption .lb-title { font-size: 1rem; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-lightbox,
+    .gallery-lightbox .lb-img { animation: none; }
+
+    .gallery-section {
+        .item-btn img,
+        .item-claw,
+        .hover-popup,
+        .item-zoom { transition: none; }
+    }
+}

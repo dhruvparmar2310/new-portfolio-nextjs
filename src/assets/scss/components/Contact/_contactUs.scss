@@ -1,0 +1,448 @@
+// Black Panther / vibranium direction, matching the other sections:
+// chamfered portrait + form panel, claw marks, hex social buttons,
+// accent-bar inputs and a slanted send button.
+
+$cut: 24px;
+
+.contact {
+    --c-rgb: var(--skin-color-rgb, 111, 66, 193);
+
+    position: relative;
+
+    // Soft vibranium glow behind the section (same asset as the other sections)
+    &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 70%;
+        position: absolute;
+        top: 15%;
+        left: 0;
+        transform: scale(1.6);
+        z-index: -1 !important;
+        background-image: url('../../../../../public/assets/images/bbblurry-1.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: brightness(60%);
+        pointer-events: none;
+    }
+}
+
+.contact-container {
+    --c-rgb: var(--skin-color-rgb, 111, 66, 193);
+
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 520px);
+    column-gap: 4rem;
+    justify-content: center;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    /* ---------- Portrait ---------- */
+    .contact-content {
+        .left-content {
+            position: relative;
+
+            .img-content {
+                // shadow lives here because clip-path would clip it on the frame
+                filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.6));
+                margin-bottom: 1rem;
+                cursor: pointer;
+            }
+
+            .img-frame {
+                padding: 1px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(var(--c-rgb), 0.6),
+                    rgba(255, 255, 255, 0.06) 45%,
+                    rgba(var(--c-rgb), 0.3)
+                );
+                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+                transition: background 0.4s ease;
+            }
+
+            .img-inner {
+                position: relative;
+                overflow: hidden;
+                background: #0b0b13;
+                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+
+                img {
+                    display: block;
+                    width: 100%;
+                    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+                    filter: brightness(0.92) contrast(1.05);
+                }
+
+                // vignette so the social buttons stay readable
+                &::after {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(180deg, transparent 55%, rgba(8, 8, 14, 0.85) 100%);
+                    opacity: 0;
+                    transition: opacity 0.45s ease;
+                    pointer-events: none;
+                }
+            }
+
+            // Panther claw marks
+            .img-claw {
+                position: absolute;
+                top: -10px;
+                right: 14px;
+                z-index: 1;
+                width: 100px;
+                height: 100px;
+                background: repeating-linear-gradient(
+                    115deg,
+                    transparent 0 12px,
+                    rgba(var(--c-rgb), 0.65) 12px 14px,
+                    transparent 14px 26px
+                );
+                -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
+                mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
+                opacity: 0.7;
+                transition: transform 0.5s ease, opacity 0.5s ease;
+                pointer-events: none;
+            }
+
+            .img-content:hover,
+            .img-content:focus-within {
+                .img-frame {
+                    background: linear-gradient(135deg, var(--skin-color), rgba(255, 255, 255, 0.14) 45%, var(--skin-color));
+                }
+
+                .img-inner img { transform: scale(1.05); filter: brightness(1) contrast(1.05); }
+                .img-inner::after { opacity: 1; }
+                .img-claw { transform: translate(-8px, 8px); opacity: 1; }
+
+                .social-links {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+
+            // Hex social buttons
+            .social-links {
+                position: absolute;
+                bottom: 1.1rem;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+                transition: opacity 0.4s ease, transform 0.4s ease;
+                white-space: nowrap;
+                z-index: 2;
+                display: flex;
+                gap: 8px;
+
+                .social-link {
+                    width: 48px;
+                    height: 54px;
+                    display: grid;
+                    place-items: center;
+                    background: rgba(var(--c-rgb), 0.55);
+                    backdrop-filter: blur(6px);
+                    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+                    transition: background 0.3s ease, transform 0.3s ease;
+
+                    &:hover,
+                    &:focus-within {
+                        background: var(--skin-color);
+                        transform: translateY(-3px);
+                    }
+
+                    a {
+                        display: grid;
+                        place-items: center;
+                        width: 100%;
+                        height: 100%;
+
+                        &:focus-visible {
+                            outline: 2px solid #fff;
+                            outline-offset: -6px;
+                        }
+                    }
+
+                    .card-icon {
+                        width: 100%;
+                        text-align: center;
+                        font-size: 18px;
+                        color: #fff;
+                    }
+                }
+            }
+
+            .hover-section {
+                position: absolute;
+                top: 0;
+                left: -4rem;
+
+                img {
+                    width: 4rem;
+                    transform: rotate(-160deg);
+                }
+
+                span {
+                    position: relative;
+                    display: inline-block;
+                    top: -0.5rem;
+                    left: -2rem;
+                    color: var(--secondary-color);
+                    transform: rotate(-15deg);
+                }
+            }
+        }
+    }
+
+    /* ---------- Form panel ---------- */
+    .form-panel {
+        --mx: 50%;
+        --my: 50%;
+
+        padding: 1px;
+        background: linear-gradient(
+            135deg,
+            rgba(var(--c-rgb), 0.55),
+            rgba(255, 255, 255, 0.05) 45%,
+            rgba(var(--c-rgb), 0.28)
+        );
+        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+    }
+
+    .form-panel-body {
+        position: relative;
+        overflow: hidden;
+        padding: 36px 34px 30px;
+        background:
+            radial-gradient(420px circle at 100% 0%, rgba(var(--c-rgb), 0.16), transparent 60%),
+            linear-gradient(145deg, #14141f 0%, #0b0b13 100%);
+        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+
+        // cursor spotlight
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(340px circle at var(--mx) var(--my), rgba(var(--c-rgb), 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        form { position: relative; }
+    }
+
+    .input-container {
+        & + .input-container { margin-top: 20px; }
+
+        .form-label {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #c4c4cf;
+        }
+
+        .form-control {
+            padding: 13px 16px;
+            color: #fff;
+            font-size: 0.98rem;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 2px solid rgba(var(--c-rgb), 0.5);
+            border-radius: 0;
+            box-shadow: none;
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+
+            &::placeholder { color: #6b6b78; }
+
+            &:hover { border-color: rgba(255, 255, 255, 0.22); border-left-color: var(--skin-color); }
+
+            &:focus {
+                color: #fff;
+                background-color: rgba(var(--c-rgb), 0.07);
+                border-color: rgba(var(--c-rgb), 0.6);
+                border-left-color: var(--skin-color);
+                box-shadow: 0 0 0 3px rgba(var(--c-rgb), 0.18);
+            }
+
+            &.is-invalid {
+                background-image: none;
+                padding-right: 16px;
+                border-color: rgba(255, 99, 99, 0.55);
+                border-left-color: #ff6363;
+
+                &:focus { box-shadow: 0 0 0 3px rgba(255, 99, 99, 0.18); }
+            }
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .invalid-feedback {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #ff8585;
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 28px;
+
+        .button {
+            padding: 14px 34px;
+            border: none;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+
+            .button-icon { transition: transform 0.3s ease; }
+
+            &:hover {
+                filter: brightness(1.12);
+                transform: translateY(-2px);
+
+                .button-icon { transform: translate(3px, -3px); }
+            }
+
+            &:focus-visible {
+                outline: 2px solid #fff;
+                outline-offset: -5px;
+            }
+        }
+
+        .form-note {
+            font-size: 0.82rem;
+            color: #8a8a96;
+        }
+    }
+}
+
+// "Hover Me" hint makes no sense without hover: show the social buttons instead
+@media (hover: none) {
+    .contact-container .contact-content .left-content {
+        .hover-section { display: none; }
+
+        .img-inner::after { opacity: 1; }
+
+        .social-links {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+}
+
+/* ---------- Light theme ---------- */
+body.light {
+    .contact {
+        background: var(--white-color);
+
+        .contact-container {
+            .form-panel-body {
+                background:
+                    radial-gradient(420px circle at 100% 0%, rgba(var(--c-rgb), 0.1), transparent 60%),
+                    #fff;
+            }
+
+            .input-container {
+                .form-label { color: var(--skin-color); }
+
+                .form-control {
+                    color: #111;
+                    background-color: var(--white-color);
+                    border-color: rgba(0, 0, 0, 0.12);
+                    border-left-color: rgba(var(--c-rgb), 0.5);
+
+                    &::placeholder { color: #999; }
+                    &:focus { background-color: #fff; color: #111; }
+                }
+            }
+
+            .form-actions .form-note { color: #777; }
+        }
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+    .contact-container {
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+        column-gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: minmax(0, 460px);
+        row-gap: 3rem;
+
+        .contact-content .left-content .hover-section { left: -1rem; }
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-container {
+        grid-template-columns: minmax(0, 1fr);
+        padding-left: 15px;
+        padding-right: 15px;
+
+        .contact-content {
+            .left-content {
+                .hover-section {
+                    left: 0;
+
+                    span {
+                        top: -1.5rem;
+                        left: -1.5rem;
+                    }
+
+                    img {
+                        transform: rotate(-140deg);
+                    }
+                }
+            }
+        }
+
+        .form-panel-body { padding: 26px 20px 24px; }
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .contact-container {
+        row-gap: 1.5rem;
+
+        .contact-content {
+            .left-content .img-content {
+                margin: 0 auto 1rem;
+                max-width: 200px;
+            }
+
+            .social-links {
+                gap: 5px;
+
+                .social-link { width: 38px; height: 43px; }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-container {
+        .left-content .img-inner img,
+        .left-content .img-claw,
+        .left-content .social-links,
+        .form-actions .button,
+        .form-actions .button .button-icon { transition: none; }
+    }
+}

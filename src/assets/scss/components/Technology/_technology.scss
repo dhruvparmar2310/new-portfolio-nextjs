@@ -1,0 +1,345 @@
+// Black Panther / vibranium direction, matching the Qualification section:
+// chamfered panels, hex logo holders, cursor spotlight, claw-tick on hover.
+
+$cut: 22px;
+$tile-cut: 12px;
+
+.technology {
+    --t-rgb: var(--skin-color-rgb, 111, 66, 193);
+
+    position: relative;
+    z-index: 50;
+
+    // ---- Original Black Panther blurry glow (kept) ----
+    &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 80%;
+        position: absolute;
+        bottom: -80px;
+        left: 0px;
+        transform: scale(2);
+        z-index: -1 !important;
+        background-image: url('../../../../../public/assets/images/bbblurry-1.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: brightness(60%);
+        pointer-events: none;
+    }
+
+    .technology-container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 25px;
+
+        .tech-bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        /* ---------- Panel: chamfered with gradient edge ---------- */
+        .tech-category-group {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            .tech-panel {
+                flex: 1;
+                display: flex;
+                padding: 1px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(var(--t-rgb), 0.55),
+                    rgba(255, 255, 255, 0.05) 45%,
+                    rgba(var(--t-rgb), 0.28)
+                );
+                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+            }
+
+            .tech-panel-body {
+                flex: 1;
+                position: relative;
+                padding: 28px 28px 30px;
+                background:
+                    radial-gradient(420px circle at 100% 0%, rgba(var(--t-rgb), 0.16), transparent 60%),
+                    linear-gradient(145deg, #14141f 0%, #0b0b13 100%);
+                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+            }
+
+            &.frontend-group .tech-panel-body { padding: 32px 34px 36px; }
+
+            /* ---------- Panel header ---------- */
+            .tech-category-head {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 24px;
+
+                &::after {
+                    // vibranium hairline that fades out
+                    content: '';
+                    order: 3;
+                    flex: 1;
+                    height: 1px;
+                    background: linear-gradient(90deg, rgba(var(--t-rgb), 0.5), transparent);
+                }
+            }
+
+            .tech-category-title {
+                position: relative;
+                order: 1;
+                margin: 0;
+                padding-left: 22px;
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #fff;
+                text-align: left;
+
+                // diamond marker
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 2px;
+                    top: 50%;
+                    width: 9px;
+                    height: 9px;
+                    margin-top: -4.5px;
+                    transform: rotate(45deg);
+                    background: var(--skin-color);
+                    box-shadow: 0 0 10px rgba(var(--t-rgb), 0.9);
+                }
+            }
+
+            .tech-count {
+                order: 2;
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #8a8a96;
+                white-space: nowrap;
+            }
+
+            /* ---------- Tiles ---------- */
+            .inner-content {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+                gap: 12px;
+            }
+
+            &.frontend-group .inner-content {
+                grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+                gap: 14px;
+            }
+
+            .tech-card {
+                --mx: 50%;
+                --my: 50%;
+
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 18px 10px 14px;
+                margin: 0;
+                cursor: default;
+                background: rgba(255, 255, 255, 0.035);
+                border: 0;
+                border-radius: 0;
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+                clip-path: polygon(0 0, calc(100% - #{$tile-cut}) 0, 100% $tile-cut, 100% 100%, $tile-cut 100%, 0 calc(100% - #{$tile-cut}));
+                transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+
+                // cursor spotlight
+                &::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: radial-gradient(150px circle at var(--mx) var(--my), rgba(var(--t-rgb), 0.28), transparent 70%);
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    pointer-events: none;
+                }
+
+                // claw tick, top-left
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 0;
+                    height: 2px;
+                    background: var(--skin-color);
+                    box-shadow: 0 0 8px var(--skin-color);
+                    transition: width 0.35s ease;
+                }
+
+                &:hover {
+                    transform: translateY(-4px);
+                    background: rgba(var(--t-rgb), 0.07);
+                    box-shadow: inset 0 0 0 1px rgba(var(--t-rgb), 0.55);
+
+                    &::before { opacity: 1; }
+                    &::after { width: 100%; }
+
+                    .tech-icon {
+                        background: rgba(255, 255, 255, 0.14);
+                        filter: drop-shadow(0 0 10px rgba(var(--t-rgb), 0.7));
+                    }
+
+                    .tech-name { color: #fff; }
+                }
+
+                // Hex logo holder (light backing keeps dark logos visible)
+                .tech-icon {
+                    position: relative;
+                    width: 52px;
+                    height: 58px;
+                    display: grid;
+                    place-items: center;
+                    background: rgba(255, 255, 255, 0.08);
+                    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+                    transition: background 0.3s ease, filter 0.3s ease;
+
+                    img {
+                        width: 28px;
+                        height: 28px;
+                        object-fit: contain;
+                        aspect-ratio: 1 / 1;
+                    }
+                }
+
+                .tech-name {
+                    margin: 0;
+                    padding: 0;
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    line-height: 1.2;
+                    text-align: center;
+                    color: #c4c4cf;
+                    transition: color 0.3s ease;
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Light theme ---------- */
+body.light {
+    .technology {
+        background: var(--white-color);
+
+        .technology-container {
+            .tech-category-group {
+                .tech-panel-body {
+                    background:
+                        radial-gradient(420px circle at 100% 0%, rgba(var(--t-rgb), 0.1), transparent 60%),
+                        #fff;
+                }
+
+                .tech-category-title { color: #111; }
+                .tech-count { color: #777; }
+
+                .tech-card {
+                    background: rgba(0, 0, 0, 0.025) !important;
+                    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+
+                    .tech-icon { background: rgba(0, 0, 0, 0.05); }
+                    .tech-name { color: #444; }
+
+                    &:hover {
+                        background: rgba(var(--t-rgb), 0.07) !important;
+                        box-shadow: inset 0 0 0 1px rgba(var(--t-rgb), 0.55);
+
+                        .tech-icon { background: rgba(var(--t-rgb), 0.12); }
+                        .tech-name { color: #000; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 351px) and (max-width: 576px) {
+    .technology {
+        &::before { height: 70%; }
+
+        .technology-container {
+            gap: 20px;
+            padding: 0 15px;
+
+            .tech-bottom-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .tech-category-group {
+                .tech-panel-body,
+                &.frontend-group .tech-panel-body { padding: 22px 18px 24px; }
+
+                .tech-category-title { font-size: 1.1rem; }
+
+                .inner-content,
+                &.frontend-group .inner-content {
+                    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+                    gap: 10px;
+                }
+
+                .tech-card .tech-name { font-size: var(--smaller-font-size); }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .technology {
+        .technology-container {
+            gap: 18px;
+            padding: 0 10px;
+
+            .tech-bottom-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .tech-category-group {
+                .tech-panel-body,
+                &.frontend-group .tech-panel-body { padding: 18px 14px 20px; }
+
+                .inner-content,
+                &.frontend-group .inner-content {
+                    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                    gap: 8px;
+                }
+
+                .tech-card {
+                    padding: 12px 6px 10px;
+
+                    .tech-icon { width: 42px; height: 47px; }
+                    .tech-icon img { width: 22px; height: 22px; }
+                    .tech-name { font-size: 0.78rem; }
+                }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .technology .technology-container .tech-category-group .tech-card {
+        transition: none;
+
+        &::after { transition: none; }
+    }
+}

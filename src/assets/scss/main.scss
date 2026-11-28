@@ -1,0 +1,22 @@
+// Helper
+@import './helper/variables';
+@import './helper/base';
+@import './helper/scrollbar';
+
+//fonts
+@import './helper/fonts';
+
+// Components
+@import './components/Hero/hero';
+@import './components/Header/header';
+@import './components/About/about';
+@import './components/Qualification/qualification';
+@import './components/Skills/skills';
+@import './components/Work/work';
+@import './components/Services/services';
+@import './components/Contact/contactUs';
+@import './components/Technology/technology';
+@import './components/Gallery/gallery';
+@import './components/Loader/loader';
+
+// pages
