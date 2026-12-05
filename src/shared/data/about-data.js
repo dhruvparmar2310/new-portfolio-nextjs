@@ -255,7 +255,7 @@ export const buildSchema = () => ({
     {
       '@type': 'FAQPage',
       '@id': `${PAGE_URL}#faq`,
-      mainEntity: FAQ.map(({ q, a }) => ({
+      mainEntity: FAQ_QUESTIONS.map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a }
