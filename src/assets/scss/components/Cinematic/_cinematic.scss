@@ -315,7 +315,7 @@ body.light .cn-grain {
     flex-direction: column;
     justify-content: center;
     /* difference blend: reads dark on the light page and light on the photo, in both themes */
-    mix-blend-mode: difference;
+    // mix-blend-mode: difference;
     color: #fff !important;
     font-family: var(--display-font);
     font-weight: 800;

@@ -23,7 +23,7 @@ const LOADER_KEY = 'portfolio-loader-seen'
 
 function App () {
   const [text, setText] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
+  // const [isLoading, setIsLoading] = useState(true)
   const [pageReady, setPageReady] = useState(false)
 
   const fullText = "Hi, I'm\nDhruv"
@@ -38,11 +38,11 @@ function App () {
   const progressRef = useRef(null)
 
   // Skip the loader when it has already played in this tab
-  useEffect(() => {
-    if (LOADER_ONCE_PER_SESSION && sessionStorage.getItem(LOADER_KEY)) {
-      setIsLoading(false)
-    }
-  }, [])
+  // useEffect(() => {
+  //   if (LOADER_ONCE_PER_SESSION && sessionStorage.getItem(LOADER_KEY)) {
+  //     setIsLoading(false)
+  //   }
+  // }, [])
 
   /*
    * FORCE PAGE TO TOP ON REFRESH
@@ -102,7 +102,7 @@ function App () {
    * HERO ANIMATION (unchanged). Does NOT run while the loader is active.
    */
   useEffect(() => {
-    if (isLoading) return
+    // if (isLoading) return
 
     ScrollTrigger.defaults({
       toggleActions: 'play none none none',
@@ -183,7 +183,7 @@ function App () {
 
       tl.kill()
     }
-  }, [isLoading])
+  }, [])
 
   /*
    * PAGE PROGRESS LINE + LAYOUT REFRESH
@@ -233,7 +233,7 @@ function App () {
 
     if (LOADER_ONCE_PER_SESSION) sessionStorage.setItem(LOADER_KEY, '1')
 
-    setIsLoading(false)
+    // setIsLoading(false)
   }
 
   return (
@@ -243,7 +243,7 @@ function App () {
       {/* Faded out while the loader is active (still in the HTML for search engines) */}
       <div
         style={{
-          opacity: isLoading ? 0 : 1,
+          // opacity: isLoading ? 0 : 1,
           transition: 'opacity 0.4s ease'
         }}
       >
