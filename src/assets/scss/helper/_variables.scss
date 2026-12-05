@@ -1,6 +1,5 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
 /*=============== VARIABLES CSS ===============*/
+
 :root {
   /*===== Colors =====*/
   --hue-color: 242;
@@ -20,7 +19,7 @@
   --body-font: 'Poppins', sans-serif;
   --display-font: 'Syne', 'Poppins', sans-serif;
 
-  /* .5rem = 8px, 1rem = 16px, 1.5rem = 24px ... */
+  /* Typography */
   --biggest-font-size: 5.2rem;
   --bigger-2-font-size: 4.2rem;
   --bigger-font-size: 2.5rem;
@@ -31,12 +30,12 @@
   --small-font-size: .875rem;
   --smaller-font-size: .813rem;
 
-  /*===== Font Weight =====*/
+  /* Font Weight */
   --font-medium: 500;
   --font-bold: 600;
   --font-extra-bold: 800;
 
-  /*===== Margenes Bottom =====*/
+  /* Margins */
   --mb-0-25: .25rem;
   --mb-0-5: .5rem;
   --mb-0-75: .75rem;
@@ -46,25 +45,11 @@
   --mb-2-5: 2.5rem;
   --mb-3: 3rem;
 
-  /*===== Hairlines (built from existing text colour) =====*/
+  /* Hairlines */
   --line-soft: hsla(var(--hue-color), 8%, 85%, 0.07);
   --line-mid: hsla(var(--hue-color), 8%, 85%, 0.2);
 
-  /*===== Z Index =====*/
+  /* Z Index */
   --z-fixed: 10;
   --z-modal: 100;
 }
-
-/* Responsive Typography */
-// @media screen and (max-width: 1024px) {
-//   :root {
-//     --biggest-font-size: 2rem;
-//     --h1-font-size: 1.5rem;
-//     --h2-font-size: 1.25rem;
-//     --h3-font-size: 1.125rem;
-//     --normal-font-size: .938rem;
-//     --small-font-size: .813rem;
-//     --smaller-font-size: .75rem;
-//   }
-// }
-

@@ -24,6 +24,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--display-font);
   color: var(--title-color);
   font-weight: var(--font-bold);
 }

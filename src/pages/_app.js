@@ -7,6 +7,23 @@ import Footer from '../shared/components/Footer'
 import SmoothScroll from '../shared/components/SmoothScroll/SmoothScroll'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
+import { Syne, Poppins } from 'next/font/google'
+
+// Syne — headings and display typography
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+})
+
+// Poppins — body typography
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-poppins',
+  display: 'swap',
+})
 
 /*
  * App shell, shared by EVERY page (home included):
@@ -28,7 +45,7 @@ export default function MyApp ({ Component, pageProps }) {
   return (
     <>
       <Header />
-      <div className='app-shell'>
+      <div className={`app-shell ${syne.variable} ${poppins.variable}`}>
         <main className='main'>
           <SmoothScroll>
             <Component {...pageProps} />
