@@ -1,4 +1,4 @@
-import { FAQ } from '@/shared/data/about-data'
+import { FAQ_QUESTIONS } from '@/shared/data/about-data'
 import React from 'react'
 
 /* Plain details/summary: accessible, crawlable, works without JavaScript.
@@ -15,7 +15,7 @@ const FAQ = () => (
             </div>
 
             <div className='cn-faq-list'>
-                {FAQ.map((item, i) => (
+                {FAQ_QUESTIONS.map((item, i) => (
                     <details className='cn-qa' key={item.q} open={i === 0 ? true : undefined}>
                         <summary>
                             <h3>{item.q}</h3>

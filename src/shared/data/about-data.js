@@ -182,7 +182,7 @@ export const FRAMES = [
   { src: G('img-19.jpeg'), label: 'Traveling Vibe' }
 ]
 
-export const FAQ = [
+export const FAQ_QUESTIONS = [
   {
     q: 'Who is Dhruv Parmar?',
     a: 'Dhruv Parmar is a Senior Software Engineer with 3+ years of experience building web applications with React.js and Next.js. He currently works at Universal Software and previously spent four years at Yudiz Solutions in Ahmedabad, starting as an intern.'
