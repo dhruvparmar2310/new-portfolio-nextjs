@@ -238,7 +238,7 @@ function App () {
 
   return (
     <>
-      {isLoading && <Loader onLoaded={handleLoaderComplete} />}
+      {/* {isLoading && <Loader onLoaded={handleLoaderComplete} />} */}
 
       {/* Faded out while the loader is active (still in the HTML for search engines) */}
       <div
