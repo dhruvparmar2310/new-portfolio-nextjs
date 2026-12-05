@@ -12,7 +12,7 @@ const FOCUS_POINTS = [
  * `.fade-up` is animated by the home page's ScrollTrigger setup.
  * No client-side hooks are used, so this stays a server-compatible component.
  */
-const HomeCta = () => {
+const HomeCTA = () => {
     return (
         <section className='home-cta'>
             <div className='home-cta-inner fade-up'>
@@ -59,4 +59,4 @@ const HomeCta = () => {
     )
 }
 
-export default HomeCta
+export default HomeCTA

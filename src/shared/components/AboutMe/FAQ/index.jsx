@@ -3,7 +3,7 @@ import React from 'react'
 
 /* Plain details/summary: accessible, crawlable, works without JavaScript.
    The same questions are exposed to search engines as FAQPage JSON-LD (see content.js). */
-const Faq = () => (
+const FAQ = () => (
     <section id='faq' className='cn-faq' aria-labelledby='faq-title'>
         <div className='cn-wrap cn-faq-grid'>
             <div className='cn-faq-side'>
@@ -29,4 +29,4 @@ const Faq = () => (
     </section>
 )
 
-export default Faq
+export default FAQ
