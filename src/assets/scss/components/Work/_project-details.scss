@@ -1,0 +1,765 @@
+/*=============== PROJECT DETAILS (case study) ===============*/
+// Cinematic case-study page in the same vibranium theme as home and contact.
+// Uses the tokens and helpers from _home-tokens.scss (hw-chamfer, sr-only, --hw-*),
+// so import that file BEFORE this one.
+
+.pd {
+    position: relative;
+    overflow-x: clip; // clip (not hidden) so sticky cards keep working
+    color: var(--hw-text);
+
+    img {
+        object-fit: fill;
+    }
+
+    .pd-container {
+        width: min(100% - 3rem, 1180px);
+        margin-inline: auto;
+    }
+
+    // small section label with a hairline in front of it
+    .pd-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1.25rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-accent-soft);
+
+        &::before {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: currentColor;
+        }
+    }
+
+    // masked word, lets text rise into view
+    .pd-word {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: top;
+        padding: 0 0.04em 0.16em;
+        margin: 0 -0.04em -0.16em;
+    }
+
+    .pd-word-in {
+        display: inline-block;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    .pd-hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: clamp(7rem, 11vw, 9rem) 0 3rem;
+    }
+
+    .pd-hero-glow {
+        position: absolute;
+        top: -10%;
+        right: -15%;
+        z-index: 0;
+        width: min(70vw, 900px);
+        height: min(70vw, 900px);
+        pointer-events: none;
+    }
+
+    .pd-hero-orb {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, var(--hw-glow), transparent 68%);
+        filter: blur(20px);
+    }
+
+    .pd-hero-wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    .pd-back {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+        transition: color 0.3s ease, gap 0.4s var(--hw-ease);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--hw-accent-soft);
+            gap: 1rem;
+        }
+
+        svg {
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    .pd-hero-inner {
+        margin-top: auto;
+        padding-top: 4rem;
+    }
+
+    .pd-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.5rem;
+        margin-bottom: 1.5rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-accent-soft);
+
+        span+span {
+            color: var(--hw-muted);
+        }
+    }
+
+    .pd-title {
+        margin-bottom: 1.5rem;
+        font-family: var(--display-font);
+        font-weight: 800;
+        font-size: clamp(2.8rem, 8.2vw, 8rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: var(--hw-ink);
+
+        &.is-long {
+            font-size: clamp(2.4rem, 6vw, 5.6rem);
+        }
+
+        .pd-dot {
+            color: var(--hw-accent);
+        }
+    }
+
+    .pd-subtitle {
+        max-width: 52ch;
+        margin-bottom: 3rem;
+        font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+        line-height: 1.8;
+        color: var(--hw-text);
+    }
+
+    .pd-facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+        gap: 1.5rem 2rem;
+        align-items: center;
+        padding: 1.6rem 0;
+        border-top: 1px solid var(--hw-line);
+        border-bottom: 1px solid var(--hw-line);
+    }
+
+    .pd-fact {
+        display: grid;
+        gap: 0.4rem;
+        min-width: 0;
+
+        span {
+            font-size: var(--smaller-font-size);
+            color: var(--hw-muted);
+        }
+
+        strong {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--hw-ink);
+        }
+    }
+
+    .pd-live {
+        gap: 0.75rem;
+        white-space: nowrap;
+    }
+
+    /* =====================================================
+       COVER
+    ===================================================== */
+    .pd-cover {
+        padding-top: clamp(2rem, 5vw, 4rem);
+    }
+
+    .pd-cover-stage {
+        perspective: 1400px;
+    }
+
+    .pd-cover-frame {
+        will-change: transform;
+        filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+    }
+
+    .pd-cover-edge {
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(121, 67, 230, 0.75), var(--hw-line) 45%, rgba(121, 67, 230, 0.4));
+        @include hw-chamfer(40px);
+    }
+
+    .pd-cover-inner {
+        overflow: hidden;
+        background: var(--hw-panel);
+        @include hw-chamfer(39px);
+    }
+
+    .pd-browser {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.85rem 1.2rem;
+        border-bottom: 1px solid var(--hw-line);
+
+        i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--hw-line);
+        }
+
+        span {
+            margin-left: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--hw-muted);
+        }
+    }
+
+    .pd-cover-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+    }
+
+    .pd-cover-img {
+        position: absolute;
+        inset: 0;
+
+        img {
+            object-fit: fill;
+            object-position: top center;
+        }
+    }
+
+    .pd-caption {
+        margin-top: 1.1rem;
+        font-size: var(--small-font-size);
+        text-align: center;
+        color: var(--hw-muted);
+    }
+
+    /* =====================================================
+       OVERVIEW
+    ===================================================== */
+    .pd-overview {
+        padding: clamp(5rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 5rem);
+    }
+
+    .pd-statement {
+        max-width: 24ch;
+        font-family: var(--display-font);
+        font-weight: 700;
+        font-size: clamp(1.7rem, 3.6vw, 3.2rem);
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+        color: var(--hw-ink);
+    }
+
+    /* =====================================================
+       CHALLENGE + APPROACH
+    ===================================================== */
+    .pd-story {
+        padding-bottom: clamp(4rem, 8vw, 7rem);
+    }
+
+    .pd-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        column-gap: clamp(2rem, 6vw, 6rem);
+        padding: 3rem 0;
+
+        .pd-row-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--hw-accent), var(--hw-line));
+            transform-origin: 0 50%;
+        }
+
+        .pd-row-head {
+            align-self: start;
+            position: sticky;
+            top: 7rem;
+
+            h3 {
+                font-family: var(--display-font);
+                font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+                line-height: 1.15;
+                color: var(--hw-ink);
+            }
+
+            .pd-label {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .pd-row-text {
+            font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+            line-height: 1.85;
+            color: var(--hw-text);
+        }
+    }
+
+    /* =====================================================
+       FEATURES: stacking cards
+    ===================================================== */
+    .pd-features {
+        padding-bottom: clamp(4rem, 8vw, 7rem);
+    }
+
+    .pd-features-head {
+        margin-bottom: 3rem;
+
+        h2 {
+            font-family: var(--display-font);
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--hw-ink);
+        }
+    }
+
+    .pd-features-list {
+        list-style: none;
+        display: grid;
+        gap: 2rem;
+        padding-bottom: 8vh;
+    }
+
+    .pd-feature {
+        position: sticky;
+        top: calc(6rem + var(--i, 0) * 1.4rem);
+        will-change: transform;
+    }
+
+    .pd-feature-inner {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        align-content: end;
+        gap: 0.9rem;
+        min-height: clamp(260px, 44vh, 400px);
+        padding: clamp(1.75rem, 4vw, 3.25rem);
+        border: 1px solid var(--hw-line);
+        background:
+            radial-gradient(520px circle at 100% 0%, var(--hw-glow), transparent 60%),
+            var(--hw-panel);
+        @include hw-chamfer(32px);
+
+        // oversized numeral behind the text
+        .pd-feature-no {
+            position: absolute;
+            top: -0.1em;
+            right: 0.15em;
+            font-family: var(--display-font);
+            font-weight: 800;
+            font-size: clamp(8rem, 20vw, 16rem);
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--hw-line);
+            pointer-events: none;
+        }
+
+        h3 {
+            position: relative;
+            font-family: var(--display-font);
+            font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+            color: var(--hw-ink);
+        }
+
+        p {
+            position: relative;
+            max-width: 46ch;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--hw-text);
+        }
+    }
+
+    /* =====================================================
+       TECHNOLOGY
+    ===================================================== */
+    .pd-stack {
+        padding-bottom: clamp(4rem, 8vw, 7rem);
+
+        h2 {
+            margin-bottom: 2.5rem;
+            font-family: var(--display-font);
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--hw-ink);
+        }
+    }
+
+    .pd-marquee {
+        overflow: hidden;
+        padding: 1rem 0;
+        border-block: 1px solid var(--hw-line);
+    }
+
+    .pd-marquee-track {
+        display: flex;
+        width: max-content;
+    }
+
+    .pd-marquee-group {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .pd-marquee-item {
+        padding: 0 clamp(1.5rem, 3vw, 3rem);
+        font-family: var(--display-font);
+        font-weight: 800;
+        font-size: clamp(3rem, 9vw, 7.5rem);
+        line-height: 1.1;
+        white-space: nowrap;
+        color: var(--hw-ink);
+
+        &.is-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--hw-muted);
+        }
+    }
+
+    .pd-stack-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 2.25rem;
+
+        li {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--hw-line);
+            border-radius: 99px;
+            font-size: 0.9rem;
+            color: var(--hw-text);
+        }
+    }
+
+    /* =====================================================
+       GALLERY
+    ===================================================== */
+    .pd-gallery {
+        padding-bottom: clamp(4rem, 8vw, 7rem);
+
+        h2 {
+            margin-bottom: 3rem;
+            font-family: var(--display-font);
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--hw-ink);
+        }
+    }
+
+    .pd-gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .pd-shot {
+        margin: 0;
+
+        &.pd-shot--wide {
+            grid-column: 1 / -1;
+        }
+
+        figcaption {
+            margin-top: 0.9rem;
+            font-size: var(--small-font-size);
+            color: var(--hw-muted);
+        }
+    }
+
+    .pd-shot-edge {
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(121, 67, 230, 0.6), var(--hw-line) 45%, rgba(121, 67, 230, 0.3));
+        @include hw-chamfer(28px);
+    }
+
+    .pd-shot-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--hw-panel);
+        @include hw-chamfer(27px);
+    }
+
+    .pd-shot-img {
+        position: absolute;
+        inset: 0;
+    }
+
+    /* =====================================================
+       CALL TO ACTION
+    ===================================================== */
+    .pd-end {
+        padding-bottom: clamp(5rem, 9vw, 8rem);
+        text-align: center;
+
+        .pd-label {
+            justify-content: center;
+        }
+
+        h2 {
+            max-width: 18ch;
+            margin: 0 auto 2.5rem;
+            font-family: var(--display-font);
+            font-size: clamp(2rem, 5.5vw, 4.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--hw-ink);
+        }
+    }
+
+    .pd-end-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+
+        .button {
+            gap: 0.75rem;
+
+            svg {
+                font-size: 1rem;
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+    }
+
+    /* =====================================================
+       NEXT PROJECT
+    ===================================================== */
+    .pd-next {
+        position: relative;
+        border-top: 1px solid var(--hw-line);
+    }
+
+    .pd-next-link {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        padding: clamp(5rem, 12vw, 10rem) 0;
+        color: var(--hw-ink);
+    }
+
+    .pd-next-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.22;
+        transition: opacity 0.7s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, var(--hw-surface), transparent 40%, var(--hw-surface));
+        }
+    }
+
+    .pd-next-link:hover .pd-next-bg,
+    .pd-next-link:focus-visible .pd-next-bg {
+        opacity: 0.4;
+    }
+
+    .pd-next-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .pd-next-label {
+        font-size: var(--small-font-size);
+        color: var(--hw-accent-soft);
+    }
+
+    .pd-next-title {
+        display: block;
+        font-family: var(--display-font);
+        font-weight: 800;
+        font-size: clamp(2.6rem, 8vw, 5rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    .pd-next-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+    }
+
+    .pd-next-arrow {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border: 1px solid var(--hw-line);
+        border-radius: 50%;
+        color: var(--hw-ink);
+        transition: background 0.4s ease, color 0.4s ease, transform 0.5s var(--hw-ease);
+
+        svg {
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    .pd-next-link:hover .pd-next-arrow,
+    .pd-next-link:focus-visible .pd-next-arrow {
+        background: var(--hw-accent);
+        border-color: var(--hw-accent);
+        color: #fff;
+        transform: translateX(6px);
+    }
+}
+
+/* ---------- Light mode ---------- */
+// The site keeps a dark body in light mode, so the page paints its own light surface.
+body.light .pd {
+    background-color: var(--hw-surface);
+
+    .pd-cover-frame {
+        filter: drop-shadow(0 36px 50px rgba(30, 15, 80, 0.2));
+    }
+
+    .pd-hero-meta,
+    .pd-label,
+    .pd-next-label {
+        color: var(--hw-accent);
+    }
+
+    .pd-back:hover,
+    .pd-back:focus-visible {
+        color: var(--hw-accent);
+    }
+
+    .pd-feature-inner {
+        box-shadow: 0 18px 40px rgba(30, 15, 80, 0.08);
+    }
+
+    .pd-stack-list li {
+        background: rgba(255, 255, 255, 0.6);
+    }
+
+    .pd-next-bg {
+        opacity: 0.35;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+    .pd .pd-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .pd-live {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .pd {
+
+        // no sticky stacking on small screens: cards simply flow one after another
+        .pd-feature {
+            position: static;
+        }
+
+        .pd-features-list {
+            padding-bottom: 0;
+        }
+
+        .pd-feature-inner {
+            min-height: 0;
+            padding-top: 5rem;
+            @include hw-chamfer(22px);
+        }
+
+        .pd-row {
+            grid-template-columns: 1fr;
+            row-gap: 1.5rem;
+
+            .pd-row-head {
+                position: static;
+            }
+        }
+
+        .pd-gallery-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pd-cover-edge {
+            @include hw-chamfer(24px);
+        }
+
+        .pd-cover-inner {
+            @include hw-chamfer(23px);
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .pd {
+        .pd-facts {
+            grid-template-columns: 1fr;
+        }
+
+        .pd-live {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pd-end-actions .button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pd-statement {
+            max-width: none;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pd {
+
+        .pd-back,
+        .pd-next-bg,
+        .pd-next-arrow {
+            transition: none;
+        }
+    }
+}

@@ -1,0 +1,1348 @@
+// =====================================================================
+// /my-works — cinematic showcase
+// Built on your existing tokens (--skin-color, --display-font, --title-color …)
+// Layout model:
+//   • Base (no JS / reduced motion / phones): a clean vertical stack
+//   • .is-horizontal (added by GSAP on ≥768px): pinned stage + sideways track
+// =====================================================================
+
+$ws-cut: 22px;
+$ws-chamfer: polygon(0 0, calc(100% - #{$ws-cut}) 0, 100% $ws-cut, 100% 100%, $ws-cut 100%, 0 calc(100% - #{$ws-cut}));
+
+.ws {
+    --ws-rgb: var(--skin-color-rgb, 121, 67, 230);
+    --ws-line: var(--line-mid, rgba(255, 255, 255, 0.16));
+    --ws-soft: var(--line-soft, rgba(255, 255, 255, 0.07));
+    --ws-bg: var(--body-color, #0b0b10);
+    --ws-glass: rgba(14, 14, 22, 0.74);
+    --ws-pw: min(82vw, 1180px); // panel width in horizontal mode
+
+    position: relative;
+    color: var(--text-color);
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.ws-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.ws-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 9rem 25px 7.5rem;
+    overflow: hidden;
+    overflow: clip;
+
+    .ws-hero-glow {
+        position: absolute;
+        top: 12%;
+        right: -12%;
+        width: min(80vw, 900px);
+        aspect-ratio: 1;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .ws-hero-orb {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background:
+            radial-gradient(closest-side, rgba(var(--ws-rgb), 0.55), rgba(var(--ws-rgb), 0.12) 55%, transparent 72%);
+        filter: blur(30px);
+    }
+
+    .ws-hero-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        // Lets the headline size itself from the space it actually has
+        container-type: inline-size;
+    }
+
+    .ws-hero-title {
+        margin: 0 0 3rem;
+        font-family: var(--display-font);
+        font-weight: 800;
+        // "Selected" in Syne ExtraBold is ~5.9em wide, so 15cqw leaves a safe margin.
+        // The vw line is the fallback for browsers without container units.
+        font-size: min(12.5vw, 11rem);
+        font-size: min(15cqw, 11.5rem);
+        line-height: 0.88;
+        letter-spacing: -0.055em;
+        color: var(--title-color);
+    }
+
+    // Each line is a mask: the word slides up from underneath it
+    .ws-hero-line {
+        display: block;
+        overflow: hidden;
+        padding: 0.04em 0 0.1em;
+
+        >span {
+            display: block;
+        }
+    }
+
+    .ws-hero-line--2 {
+        padding-left: clamp(0rem, 12vw, 11rem);
+    }
+
+    .ws-hero-meta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 3rem;
+        padding-top: 1.6rem;
+        border-top: 1px solid var(--ws-line);
+    }
+
+    .ws-hero-lead {
+        max-width: 520px;
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--text-color);
+    }
+
+    .ws-hero-stats {
+        display: flex;
+        gap: 2.5rem;
+        margin: 0;
+
+        dt {
+            order: 2;
+            margin-top: 0.3rem;
+            font-size: 0.82rem;
+            color: var(--secondary-color, #929292);
+        }
+
+        dd {
+            margin: 0;
+            font-family: var(--display-font);
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--title-color);
+        }
+
+        >div {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    .ws-hero-cue {
+        position: absolute;
+        left: 50%;
+        bottom: 1.4rem;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        transform: translateX(-50%);
+        font-size: 0.78rem;
+        color: var(--secondary-color, #929292);
+
+        i {
+            width: 1px;
+            height: 38px;
+            background: linear-gradient(var(--skin-color), transparent);
+            animation: wsCue 2.2s ease-in-out infinite;
+            transform-origin: top;
+        }
+    }
+}
+
+body.light {
+    .ws-hero {
+        .ws-hero-title {
+            color: #fff;
+        }
+
+        .ws-hero-meta {
+            .ws-hero-lead {
+                color: #fff;
+            }
+
+            .ws-hero-stats {
+                dd {
+                    color: #fff;
+                }
+            }
+        }
+        .ws-hero-cue {
+            color: #fff;
+        }
+    }
+}
+
+@keyframes wsCue {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(1);
+        opacity: 0;
+    }
+}
+
+/* =====================================================================
+   GALLERY — base = vertical stack
+   ===================================================================== */
+.ws-gallery {
+    position: relative;
+}
+
+.ws-stage {
+    position: relative;
+    padding: 4rem 0 2rem;
+}
+
+.ws-stage-head {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 25px 3rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ws-stage-title {
+    margin: 0;
+    font-family: var(--display-font);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--title-color);
+}
+
+.ws-stage-count,
+.ws-stage-foot {
+    display: none;
+}
+
+.ws-track {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.ws-panel {
+    position: relative;
+    width: 100%;
+}
+
+.ws-panel-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.ws-ghost {
+    position: absolute;
+    top: -3.2rem;
+    left: -0.4rem;
+    z-index: 0;
+    font-family: var(--display-font);
+    font-weight: 800;
+    font-size: clamp(7rem, 30vw, 12rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--ws-line);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ---------- Browser frame (chamfered, gradient edge) ---------- */
+.ws-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    z-index: 1;
+    will-change: transform;
+
+    // Violet light spilling out behind the screen
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 10% 4% -8%;
+        z-index: -1;
+        background: radial-gradient(closest-side, rgba(var(--ws-rgb), 0.5), transparent);
+        filter: blur(38px);
+        opacity: 0.65;
+        pointer-events: none;
+    }
+}
+
+.ws-frame-clip {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(var(--ws-rgb), 0.7), rgba(255, 255, 255, 0.06) 45%, rgba(var(--ws-rgb), 0.35));
+    clip-path: $ws-chamfer;
+}
+
+.ws-frame-in {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: #0d0d15;
+    clip-path: $ws-chamfer;
+}
+
+.ws-frame-bar {
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    em {
+        margin-left: 10px;
+        font-style: normal;
+        font-size: 0.74rem;
+        color: #9a9aa8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.ws-shot {
+    position: relative;
+    flex: 1;
+    display: block;
+    overflow: hidden;
+}
+
+.ws-shot-media {
+    position: absolute;
+    inset: 0;
+    display: block;
+
+    img {
+        object-fit: cover;
+        object-position: top center;
+        filter: brightness(94%) contrast(106%) saturate(108%);
+    }
+}
+
+/* ---------- Info panel ---------- */
+.ws-info {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 460px);
+    margin: -2.4rem 0.8rem 0 auto;
+    padding: 1.7rem 1.8rem 1.9rem;
+    background: var(--ws-glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-left: 2px solid var(--skin-color);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.ws-category {
+    margin: 0 0 0.55rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--skin-color);
+}
+
+.ws-title {
+    margin: 0 0 0.8rem;
+    font-family: var(--display-font);
+    font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #fff;
+}
+
+.ws-desc {
+    margin: 0 0 1.1rem;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: #b9b9c6;
+}
+
+.ws-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 4px 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #d6d6e0;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 4px;
+    }
+}
+
+.ws-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--skin-color);
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        filter: brightness(1.14);
+        transform: translateX(3px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -5px;
+    }
+
+    svg {
+        font-size: 0.8rem;
+        width: 0.8rem;
+        height: 0.8rem;
+    }
+}
+
+/* =====================================================================
+   GALLERY — pinned horizontal mode (class added by GSAP, ≥768px)
+   ===================================================================== */
+.ws-stage.is-horizontal {
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+    overflow: clip;
+
+    // Cinematic vignette: panels fade into darkness at both edges
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background:
+            linear-gradient(90deg, var(--ws-bg) 0%, transparent 16%, transparent 84%, var(--ws-bg) 100%);
+    }
+
+    // Slow violet haze behind everything
+    &::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        width: 70vw;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(var(--ws-rgb), 0.22), transparent);
+        pointer-events: none;
+    }
+
+    .ws-stage-head {
+        position: absolute;
+        top: 6.2rem;
+        left: 0;
+        right: 0;
+        z-index: 6;
+        max-width: none;
+        padding: 0 max(25px, 4vw);
+    }
+
+    .ws-stage-count {
+        display: block;
+        margin: 0;
+        font-family: var(--display-font);
+        font-size: 1.1rem;
+        color: var(--secondary-color, #929292);
+
+        strong {
+            font-size: 1.9rem;
+            color: var(--title-color);
+        }
+    }
+
+    .ws-track {
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        width: max-content;
+        max-width: none;
+        height: 100%;
+        margin: 0;
+        padding: 5rem calc((100vw - var(--ws-pw)) / 2) 0;
+        will-change: transform;
+    }
+
+    .ws-panel {
+        flex: 0 0 var(--ws-pw);
+        width: var(--ws-pw);
+        margin-right: clamp(2rem, 7vw, 7rem);
+
+        &:last-child {
+            margin-right: 0;
+        }
+    }
+
+    .ws-ghost {
+        top: 50%;
+        left: -3%;
+        margin-top: -0.58em;
+        font-size: clamp(11rem, 25vw, 25rem);
+    }
+
+    // Tablet: info sits under the frame
+    .ws-frame {
+        width: min(100%, calc((100svh - 25rem) * 1.6));
+        margin: 0 auto;
+    }
+
+    .ws-info {
+        margin-top: 1.2rem;
+        margin-inline: auto;
+    }
+
+    .ws-stage-foot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2rem;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0 max(25px, 4vw);
+        font-size: 0.8rem;
+        color: var(--secondary-color, #929292);
+    }
+
+    .ws-progress {
+        position: relative;
+        flex: 1;
+        height: 1px;
+        background: var(--ws-line);
+
+        >span {
+            position: absolute;
+            inset: 0;
+            background: var(--skin-color);
+            box-shadow: 0 0 12px var(--skin-color);
+            transform: scaleX(0);
+            transform-origin: left center;
+        }
+    }
+}
+
+// Desktop: the info panel overlaps the frame's lower-right corner for depth
+@media (min-width: 1024px) {
+    .ws-stage.is-horizontal {
+        .ws-frame {
+            width: min(74%, calc((100svh - 17rem) * 1.6));
+            margin: 0;
+        }
+
+        .ws-info {
+            position: absolute;
+            right: 0;
+            bottom: -2.4rem;
+            width: min(410px, 38%);
+            margin: 0;
+        }
+    }
+}
+
+/* =====================================================================
+   SHARED SECTION STYLES
+   ===================================================================== */
+.ws-section {
+    padding: 7rem 0 0;
+}
+
+.ws-section-title {
+    margin: 0 0 1rem;
+    font-family: var(--display-font);
+    font-size: clamp(2.3rem, 5.4vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--title-color);
+}
+
+.ws-section-lead {
+    max-width: 540px;
+    margin: 0 0 3.5rem;
+    font-size: 1.02rem;
+    line-height: 1.75;
+}
+
+/* ---------- Index ---------- */
+.ws-index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ws-line);
+}
+
+.ws-index-row {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.1fr) 1.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--ws-line);
+    color: var(--text-color);
+    transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, background 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+        padding-left: 1rem;
+        background: linear-gradient(90deg, rgba(var(--ws-rgb), 0.12), transparent 70%);
+        color: var(--title-color);
+        outline: none;
+
+        .ws-index-go {
+            color: var(--skin-color);
+            transform: translate(2px, -2px);
+        }
+    }
+}
+
+.ws-index-num {
+    font-family: var(--display-font);
+    font-size: 0.9rem;
+    color: var(--secondary-color, #929292);
+}
+
+.ws-index-name {
+    font-family: var(--display-font);
+    font-size: clamp(1.15rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--title-color);
+}
+
+.ws-index-cat,
+.ws-index-stack {
+    font-size: 0.88rem;
+}
+
+.ws-index-stack {
+    color: var(--secondary-color, #929292);
+}
+
+.ws-index-go {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.ws-peek {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 340px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    box-shadow: 0 0 0 1px var(--ws-line);
+
+    &.is-on {
+        opacity: 1;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+    }
+}
+
+/* ---------- Services (open grid, no cards) ---------- */
+.ws-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 4rem;
+}
+
+.ws-service {
+    padding: 1.8rem 0 2.4rem;
+    border-top: 1px solid var(--ws-line);
+
+    h3 {
+        margin: 0 0 0.7rem;
+        font-family: var(--display-font);
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--title-color);
+    }
+
+    p {
+        margin: 0;
+        max-width: 460px;
+        line-height: 1.75;
+    }
+}
+
+/* ---------- Process (numbers are real: it IS a sequence) ---------- */
+.ws-process-list {
+    --p: 1; // JS scrubs this 0 → 1; stays complete without JS
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding: 2.6rem 0 0;
+    list-style: none;
+
+    // track
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--ws-line);
+    }
+
+    // progress
+    &::after {
+        background: var(--skin-color);
+        box-shadow: 0 0 14px var(--skin-color);
+        transform: scaleX(var(--p));
+        transform-origin: left center;
+    }
+
+    li {
+        position: relative;
+    }
+
+    h3 {
+        margin: 0.6rem 0 0.6rem;
+        font-family: var(--display-font);
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--title-color);
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.7;
+    }
+}
+
+.ws-process-num {
+    font-family: var(--display-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--skin-color);
+}
+
+/* ---------- FAQ ---------- */
+/* Full width, same container as every other section */
+.ws-faq-list {
+    position: relative;
+    z-index: 2;
+    overflow-anchor: none; // stops the browser jumping the page when one answer closes
+    border-top: 1px solid var(--ws-line);
+}
+
+.ws-faq-item {
+    border-bottom: 1px solid var(--ws-line);
+    transition: background 0.35s ease;
+
+    &[open] {
+        background: linear-gradient(90deg, rgba(var(--ws-rgb), 0.08), transparent 65%);
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.6rem 0;
+        font-family: var(--display-font);
+        font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--title-color);
+        cursor: pointer;
+        list-style: none;
+        transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            padding-left: 0.8rem;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--skin-color);
+            outline-offset: 4px;
+        }
+
+        svg {
+            font-size: 1.2rem;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+    }
+
+    .ws-faq-icon {
+        flex: none;
+        color: var(--skin-color);
+        transition: transform 0.35s ease;
+    }
+
+    &[open] .ws-faq-icon {
+        transform: rotate(45deg);
+    }
+
+    p {
+        max-width: 760px;
+        margin: 0;
+        padding: 0 0 1.8rem;
+        font-size: 1.02rem;
+        line-height: 1.8;
+    }
+
+    // Smooth open/close where the browser supports it (Chrome 131+); others just snap
+    @supports (interpolate-size: allow-keywords) {
+        interpolate-size: allow-keywords;
+
+        &::details-content {
+            height: 0;
+            overflow: clip;
+            transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.45s allow-discrete;
+        }
+
+        &[open]::details-content {
+            height: auto;
+        }
+    }
+}
+
+/* =====================================================================
+   CTA — same language as the gallery: chamfered gradient edge, Syne
+   display type that sizes to its container, hairline footer, violet light
+   ===================================================================== */
+.ws-cta {
+    padding: 8rem 0 6rem;
+}
+
+.ws-cta-panel {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 25px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(var(--ws-rgb), 0.75), rgba(255, 255, 255, 0.06) 42%, rgba(var(--ws-rgb), 0.35));
+    clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px));
+}
+
+@media (min-width: 1230px) {
+    .ws-cta-panel {
+        margin: 0 auto;
+    }
+}
+
+.ws-cta-in {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2.6rem, 5vw, 5.5rem);
+    container-type: inline-size;
+    background: #0d0d15;
+    clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px));
+}
+
+.ws-cta-glow {
+    position: absolute;
+    right: -18%;
+    bottom: -45%;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(var(--ws-rgb), 0.5), transparent 72%);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.ws-cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.ws-cta-title {
+    margin: 0 0 1.8rem;
+    font-family: var(--display-font);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: #fff;
+    // "remarkable." is ~7.9em wide, plus a 1.8em indent: 9cqw keeps it inside the panel
+    font-size: 9cqw;
+
+    // each line is a mask, same reveal as the hero
+    .ws-cta-line {
+        display: block;
+        overflow: hidden;
+        padding: 0.04em 0 0.1em;
+
+        >span {
+            display: block;
+        }
+    }
+
+    .ws-cta-line:nth-child(2) {
+        padding-left: 0.9em;
+    }
+
+    .ws-cta-line:nth-child(3) {
+        padding-left: 1.8em;
+    }
+}
+
+.ws-cta-text {
+    max-width: 480px;
+    margin: 0 0 2.2rem;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: #b9b9c6;
+}
+
+.ws-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ws-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 34px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #fff;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    transition: filter 0.3s ease, transform 0.3s ease, background 0.3s ease;
+
+    svg {
+        font-size: 1rem;
+        width: 1rem;
+        height: 1rem;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover svg {
+        transform: translateX(3px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -5px;
+    }
+
+    &--solid {
+        background: var(--skin-color);
+
+        &:hover {
+            filter: brightness(1.14);
+        }
+    }
+
+    // a border would be cut by the slanted clip-path, so the secondary button is a tinted fill
+    &--ghost {
+        background: rgba(255, 255, 255, 0.08);
+
+        &:hover {
+            background: rgba(var(--ws-rgb), 0.28);
+        }
+    }
+}
+
+.ws-cta-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.85rem;
+    color: #8a8a99;
+}
+
+body.light .ws-cta {
+    .ws-cta-in {
+        background: #fff;
+    }
+
+    .ws-cta-title {
+        color: #111;
+    }
+
+    .ws-cta-text {
+        color: #555;
+    }
+
+    .ws-cta-foot {
+        border-color: rgba(0, 0, 0, 0.14);
+        color: #777;
+    }
+
+    .ws-btn--ghost {
+        color: #111;
+        background: rgba(0, 0, 0, 0.06);
+    }
+}
+
+@media (max-width: 767px) {
+    .ws-cta {
+        padding: 5rem 0 4rem;
+    }
+
+    .ws-cta-panel {
+        margin: 0 15px;
+    }
+
+    .ws-cta-in {
+        padding: 2.2rem 1.5rem 1.5rem;
+    }
+
+    .ws-cta-title {
+        font-size: 10.4cqw;
+
+        .ws-cta-line:nth-child(2) {
+            padding-left: 0.5em;
+        }
+
+        .ws-cta-line:nth-child(3) {
+            padding-left: 1em;
+        }
+    }
+
+    .ws-cta-actions {
+        flex-direction: column;
+
+        .ws-btn {
+            width: 100%;
+        }
+    }
+
+    .ws-cta-foot {
+        flex-direction: column;
+        margin-top: 3rem;
+    }
+}
+
+/* =====================================================================
+   LIGHT THEME
+   ===================================================================== */
+body.light .ws {
+    // Your site paints light mode per section (like body.light .work), so .ws must paint its own white
+    background: var(--white-color, #fff);
+
+    // Re-point the local tokens so every rule that reads them flips at once
+    --ws-bg: var(--white-color, #fff);
+    --ws-line: rgba(14, 14, 28, 0.16);
+    --ws-glass: rgba(255, 255, 255, 0.86);
+    --title-color: #111118;
+    --text-color: #44444f;
+    --secondary-color: #6b6b78;
+    color: #44444f;
+
+    // hero
+    .ws-hero-orb {
+        background: radial-gradient(closest-side, rgba(var(--ws-rgb), 0.3), rgba(var(--ws-rgb), 0.08) 55%, transparent 72%);
+    }
+
+    .ws-hero-lead {
+        color: #44444f;
+    }
+
+    // gallery
+    .ws-ghost {
+        -webkit-text-stroke-color: rgba(14, 14, 28, 0.14);
+    }
+
+    .ws-frame::before {
+        opacity: 0.4;
+    }
+
+    .ws-frame-in {
+        background: #fff;
+    }
+
+    .ws-frame-bar {
+        background: rgba(0, 0, 0, 0.04);
+        border-bottom-color: rgba(0, 0, 0, 0.08);
+
+        em {
+            color: #6b6b78;
+        }
+
+        i {
+            background: rgba(0, 0, 0, 0.18);
+        }
+    }
+
+    .ws-info {
+        box-shadow: 0 18px 50px -20px rgba(var(--ws-rgb), 0.35);
+    }
+
+    .ws-title {
+        color: #111118;
+    }
+
+    .ws-desc {
+        color: #55555f;
+    }
+
+    .ws-tags li {
+        color: #44444f;
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.09);
+    }
+
+    .ws-stage.is-horizontal::before {
+        background: radial-gradient(closest-side, rgba(var(--ws-rgb), 0.12), transparent);
+    }
+
+    // index
+    .ws-index-row:hover .ws-index-name,
+    .ws-index-row:focus-visible .ws-index-name {
+        color: #000;
+    }
+
+    .ws-peek {
+        box-shadow: 0 0 0 1px var(--ws-line), 0 20px 50px -15px rgba(0, 0, 0, 0.35);
+    }
+
+    // faq
+    .ws-faq-item[open] {
+        background: linear-gradient(90deg, rgba(var(--ws-rgb), 0.07), transparent 65%);
+    }
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 991px) {
+    .ws-services-grid {
+        gap: 0 2.5rem;
+    }
+
+    .ws-process-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 3rem;
+    }
+
+    .ws-process-list::before,
+    .ws-process-list::after {
+        display: none;
+    }
+
+    .ws-process-list li {
+        padding-top: 1.4rem;
+        border-top: 1px solid var(--ws-line);
+    }
+}
+
+@media (max-width: 767px) {
+    .ws-hero {
+        padding: 8rem 15px 4.5rem;
+
+        .ws-hero-title {
+            margin-bottom: 2rem;
+        }
+
+        .ws-hero-line--2 {
+            padding-left: 1.2rem;
+        }
+
+        .ws-hero-meta {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .ws-hero-stats {
+            gap: 1.8rem;
+
+            dd {
+                font-size: 2rem;
+            }
+        }
+
+        .ws-hero-cue {
+            display: none;
+        }
+    }
+
+    .ws-container {
+        padding: 0 15px;
+    }
+
+    .ws-stage-head {
+        padding: 0 15px 2.2rem;
+    }
+
+    .ws-track {
+        padding: 0 15px;
+        gap: 5rem;
+    }
+
+    .ws-info {
+        margin: -1.6rem 0.4rem 0 auto;
+        padding: 1.4rem 1.3rem 1.6rem;
+    }
+
+    .ws-frame-bar {
+        flex-basis: 28px;
+
+        em {
+            font-size: 0.68rem;
+        }
+    }
+
+    .ws-section {
+        padding-top: 5rem;
+    }
+
+    .ws-section-lead {
+        margin-bottom: 2.4rem;
+    }
+
+    .ws-index-row {
+        grid-template-columns: 2.2rem minmax(0, 1fr) 1.2rem;
+        row-gap: 0.2rem;
+        padding: 1.1rem 0;
+
+        .ws-index-cat {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 0.82rem;
+        }
+
+        .ws-index-stack {
+            display: none;
+        }
+
+        .ws-index-go {
+            grid-column: 3;
+            grid-row: 1;
+        }
+    }
+
+    .ws-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    // vertical process line on phones
+    .ws-process-list {
+        grid-template-columns: 1fr;
+        row-gap: 2.2rem;
+        padding: 0 0 0 1.6rem;
+
+        &::before,
+        &::after {
+            display: block;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            height: 100%;
+        }
+
+        &::after {
+            transform: scaleY(var(--p));
+            transform-origin: top center;
+        }
+
+        li {
+            padding-top: 0;
+            border-top: 0;
+        }
+    }
+
+}
+
+@media (hover: none) {
+    .ws-peek {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ws-hero-cue i {
+        animation: none;
+        transform: none;
+        opacity: 0.8;
+    }
+
+    .ws-index-row,
+    .ws-link,
+    .ws-faq-icon,
+    .ws-faq-item,
+    .ws-faq-item summary,
+    .ws-faq-item::details-content {
+        transition: none;
+    }
+}

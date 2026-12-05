@@ -10,10 +10,10 @@
     &::before {
         content: '';
         display: block;
-        width: 300px;
-        height: 300px;
+        width: 350px;
+        height: 350px;
         position: absolute;
-        top: -120px;
+        top: 25px;
         right: 20px;
         z-index: 99 !important;
         background-image: url('../../../../../public/assets/images/bp-1.png');
@@ -26,10 +26,10 @@
     &::after {
         content: '';
         display: block;
-        width: 430px;
-        height: 430px;
+        width: 460px;
+        height: 460px;
         position: absolute;
-        bottom: -250px;
+        bottom: -300px;
         left: 20px;
         z-index: -1 !important;
         background-image: url('../../../../../public/assets/images/bp-2.png');
@@ -37,6 +37,14 @@
         background-repeat: no-repeat;
         background-position: center;
         animation: fadeInLeft 2s ease-in-out forwards;
+    }
+
+    &.about-me-page {
+
+        &::before,
+        &::after {
+            display: none;
+        }
     }
 
     /* ---------- Graphic layers ---------- */
@@ -265,7 +273,7 @@
 
             .about-description {
                 max-width: 640px;
-                font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+                font-size: 1.5rem;
                 font-weight: 300;
                 line-height: 1.6;
                 letter-spacing: -0.005em;
@@ -454,6 +462,14 @@
                 flex-wrap: wrap;
                 align-items: center;
                 gap: 1rem;
+
+                a  {
+                    svg {
+                        font-size: 1.5rem;
+                        width: 1.5rem;
+                        height: 1.5rem;
+                    }
+                }
             }
         }
     }
@@ -557,7 +573,7 @@ body.light {
 
 @media (min-width: 351px) and (max-width: 576px) {
     .about {
-        padding: 5rem 0 4rem;
+        padding: 7rem 0 0rem;
 
         &::before {
             width: 100%;
@@ -573,8 +589,8 @@ body.light {
             height: 100%;
             max-height: 345px;
             max-width: 345px;
-            left: -10px;
-            bottom: -140px;
+            left: -85px;
+            bottom: -220px;
             z-index: 0 !important;
         }
 
@@ -610,6 +626,12 @@ body.light {
                 .about-focus {
                     grid-template-columns: 1fr;
                 }
+            }
+        }
+
+        &.about-me-page {
+            .about-container {
+                padding: 0 1.5rem 0 1.5rem;
             }
         }
     }

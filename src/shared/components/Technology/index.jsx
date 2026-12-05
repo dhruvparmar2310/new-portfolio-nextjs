@@ -16,7 +16,7 @@ const ReactRouterLogo = '/assets/images/tech/react-router.png'
 const GitLogo = '/assets/images/tech/git_icon.png'
 const GithubLogo = '/assets/images/tech/github.png'
 const VueLogo = '/assets/images/tech/vue.png'
-const CanvaLogo = '/assets/images/tech/canva.png'
+const JavaScriptLogo = '/assets/images/tech/javascript.png'
 const ExpressLogo = '/assets/images/tech/Express.png'
 const JenkinsLogo = '/assets/images/tech/jenkins.png'
 const JiraLogo = '/assets/images/tech/jira.png'
@@ -84,14 +84,15 @@ const Technology = () => {
     { name: 'ReactJs', img: ReactLogo },
     { name: 'NextJs', img: NextJsLogo },
     // { name: 'VueJs', img: VueLogo },
+    { name: 'Tailwind CSS', img: TailwindLogo },
+    // { name: 'Bootstrap', img: BootstrapLogo },
+    { name: 'Sass', img: SassLogo },
+    { name: 'Webpack', img: WebpackLogo },
+    { name: 'JavaScript', img: JavaScriptLogo },
     { name: 'React Query', img: ReactQueryLogo },
     { name: 'GraphQL', img: GraphQLLogo },
     { name: 'React Router', img: ReactRouterLogo },
     { name: 'Redux', img: ReduxLogo },
-    { name: 'Tailwind CSS', img: TailwindLogo },
-    { name: 'Bootstrap', img: BootstrapLogo },
-    { name: 'Sass', img: SassLogo },
-    { name: 'Webpack', img: WebpackLogo }
   ]
 
   const backendTech = [
@@ -121,12 +122,12 @@ const Technology = () => {
       <h2 className='section-title' data-heading='Technologies I Use'>Tech Stack</h2>
 
       <div className='technology-container container'>
-        <TechGroup title='Frontend' items={frontendTech} className='frontend-group' />
+        <TechGroup title='Frontend Engineering' items={frontendTech} className='frontend-group' />
 
         <div className='tech-bottom-grid'>
-          <TechGroup title='Backend' items={backendTech} />
-          <TechGroup title='Tools & DevOps' items={toolsDevOps} />
-          <TechGroup title='AI Tools' items={aiTools} />
+          <TechGroup title='Backend & Real Time' items={backendTech} />
+          <TechGroup title='Tools & Workflow' items={toolsDevOps} />
+          <TechGroup title='AI Power Tools' items={aiTools} />
         </div>
       </div>
     </section>

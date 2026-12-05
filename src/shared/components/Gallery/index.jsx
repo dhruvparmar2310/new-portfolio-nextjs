@@ -26,7 +26,12 @@ const images = [
   { src: img10, label: 'Traveling Vibe' }
 ]
 
-const Gallery = () => {
+/*
+ * Props
+ *  - isPage: true on the dedicated /gallery page (h1 heading + room for the header).
+ */
+const Gallery = ({ isPage = false }) => {
+  const Title = isPage ? 'h1' : 'h2'
   const containerRef = useRef(null)
   const descriptionRef = useRef(null)
   const closeRef = useRef(null)
@@ -115,8 +120,8 @@ const Gallery = () => {
   const current = active !== null ? images[active] : null
 
   return (
-    <section className='gallery-section section' id="clicks">
-      <h2 data-heading="Captured Moments" className="section-title">Gallery</h2>
+    <section className='gallery-section section' id="clicks" style={isPage ? { paddingTop: '9rem' } : undefined}>
+      <Title data-heading="Captured Moments" className="section-title">Gallery</Title>
 
       <div className='container' ref={containerRef}>
         <p className='gallery-tagline' ref={descriptionRef}>Frames that speak without words</p>

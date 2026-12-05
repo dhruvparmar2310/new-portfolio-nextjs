@@ -1,448 +1,573 @@
-// Black Panther / vibranium direction, matching the other sections:
-// chamfered portrait + form panel, claw marks, hex social buttons,
-// accent-bar inputs and a slanted send button.
+/*=============== CONTACT ===============*/
+// Premium / luxury direction in the same vibranium theme as the home page.
+// Uses the tokens and the hw-chamfer / sr-only helpers from _home-tokens.scss,
+// so import that file BEFORE this one.
 
-$cut: 24px;
+@keyframes ctPulse {
+    0% {
+        box-shadow: 0 0 0 0 var(--hw-glow);
+    }
 
-.contact {
-    --c-rgb: var(--skin-color-rgb, 111, 66, 193);
-
-    position: relative;
-
-    // Soft vibranium glow behind the section (same asset as the other sections)
-    &::before {
-        content: '';
-        display: block;
-        width: 100%;
-        height: 70%;
-        position: absolute;
-        top: 15%;
-        left: 0;
-        transform: scale(1.6);
-        z-index: -1 !important;
-        background-image: url('../../../../../public/assets/images/bbblurry-1.svg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        filter: brightness(60%);
-        pointer-events: none;
+    100% {
+        box-shadow: 0 0 0 10px transparent;
     }
 }
 
-.contact-container {
-    --c-rgb: var(--skin-color-rgb, 111, 66, 193);
+.ct {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(8rem, 14vw, 11rem) 0 clamp(5rem, 9vw, 8rem);
+    overflow-x: clip;
 
-    display: grid;
-    grid-template-columns: minmax(0, 360px) minmax(0, 520px);
-    column-gap: 4rem;
-    justify-content: center;
-    align-items: center;
-    max-width: 1000px;
-    margin: 0 auto;
+    /* ---------- Atmosphere ---------- */
+    .ct-glow {
+        position: absolute;
+        top: 8%;
+        left: -12%;
+        z-index: -1;
+        width: min(70vw, 900px);
+        height: 70%;
+        pointer-events: none;
+        background: radial-gradient(closest-side, var(--hw-glow), transparent 75%);
+        filter: blur(30px);
+    }
 
-    /* ---------- Portrait ---------- */
-    .contact-content {
-        .left-content {
-            position: relative;
+    // Huge outlined word that drifts sideways as you scroll
+    .ct-bgtext {
+        position: absolute;
+        top: clamp(4.5rem, 9vw, 7rem);
+        left: 0;
+        z-index: -1;
+        font-family: var(--display-font);
+        font-weight: 800;
+        font-size: clamp(7rem, 20vw, 20rem);
+        line-height: 1;
+        white-space: nowrap;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--hw-line);
+        pointer-events: none;
+        user-select: none;
+    }
 
-            .img-content {
-                // shadow lives here because clip-path would clip it on the frame
-                filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.6));
-                margin-bottom: 1rem;
-                cursor: pointer;
-            }
+    .ct-container {
+        position: relative;
+        width: min(100% - 3rem, 1250px);
+        margin-inline: auto;
+    }
 
-            .img-frame {
-                padding: 1px;
-                background: linear-gradient(
-                    135deg,
-                    rgba(var(--c-rgb), 0.6),
-                    rgba(255, 255, 255, 0.06) 45%,
-                    rgba(var(--c-rgb), 0.3)
-                );
-                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
-                transition: background 0.4s ease;
-            }
+    /* ---------- Headline ---------- */
+    .ct-intro {
+        max-width: 960px;
+        margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
 
-            .img-inner {
-                position: relative;
-                overflow: hidden;
-                background: #0b0b13;
-                clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+    .ct-title {
+        font-family: var(--display-font);
+        font-weight: 700;
+        font-size: clamp(2.6rem, 7vw, 6rem);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        color: var(--hw-ink);
+        margin-bottom: 1.5rem;
+    }
 
-                img {
-                    display: block;
-                    width: 100%;
-                    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
-                    filter: brightness(0.92) contrast(1.05);
-                }
+    // each word sits in a mask so it can rise into view
+    .ct-word {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: top;
+        padding-bottom: 0.14em;
+        margin-bottom: -0.14em;
+    }
 
-                // vignette so the social buttons stay readable
-                &::after {
-                    content: '';
-                    position: absolute;
-                    inset: 0;
-                    background: linear-gradient(180deg, transparent 55%, rgba(8, 8, 14, 0.85) 100%);
-                    opacity: 0;
-                    transition: opacity 0.45s ease;
-                    pointer-events: none;
-                }
-            }
+    .ct-word-in {
+        display: inline-block;
+    }
 
-            // Panther claw marks
-            .img-claw {
-                position: absolute;
-                top: -10px;
-                right: 14px;
-                z-index: 1;
-                width: 100px;
-                height: 100px;
-                background: repeating-linear-gradient(
-                    115deg,
-                    transparent 0 12px,
-                    rgba(var(--c-rgb), 0.65) 12px 14px,
-                    transparent 14px 26px
-                );
-                -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
-                mask-image: linear-gradient(200deg, #000 0%, transparent 70%);
-                opacity: 0.7;
-                transition: transform 0.5s ease, opacity 0.5s ease;
-                pointer-events: none;
-            }
+    .ct-lede {
+        max-width: 50ch;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--hw-text);
+    }
 
-            .img-content:hover,
-            .img-content:focus-within {
-                .img-frame {
-                    background: linear-gradient(135deg, var(--skin-color), rgba(255, 255, 255, 0.14) 45%, var(--skin-color));
-                }
+    /* ---------- Layout ---------- */
+    .ct-body {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        column-gap: clamp(2rem, 6vw, 6rem);
+        align-items: start;
+    }
 
-                .img-inner img { transform: scale(1.05); filter: brightness(1) contrast(1.05); }
-                .img-inner::after { opacity: 1; }
-                .img-claw { transform: translate(-8px, 8px); opacity: 1; }
+    .ct-side {
+        position: sticky;
+        top: 7rem;
+    }
 
-                .social-links {
-                    opacity: 1;
-                    transform: translateX(-50%) translateY(0);
-                }
-            }
+    /* ---------- Status badge ---------- */
+    .ct-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin-bottom: 1.75rem;
+        padding: 0.5rem 1.1rem;
+        border: 1px solid var(--hw-line);
+        border-radius: 99px;
+        font-size: var(--small-font-size);
+        color: var(--hw-text);
+    }
 
-            // Hex social buttons
-            .social-links {
-                position: absolute;
-                bottom: 1.1rem;
-                left: 50%;
-                transform: translateX(-50%) translateY(20px);
-                opacity: 0;
-                transition: opacity 0.4s ease, transform 0.4s ease;
-                white-space: nowrap;
-                z-index: 2;
-                display: flex;
-                gap: 8px;
+    .ct-badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3ddc97;
+        animation: ctPulse 2s ease-out infinite;
+    }
 
-                .social-link {
-                    width: 48px;
-                    height: 54px;
-                    display: grid;
-                    place-items: center;
-                    background: rgba(var(--c-rgb), 0.55);
-                    backdrop-filter: blur(6px);
-                    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-                    transition: background 0.3s ease, transform 0.3s ease;
+    /* ---------- Channels ---------- */
+    .ct-channels {
+        list-style: none;
+        border-top: 1px solid var(--hw-line);
+    }
 
-                    &:hover,
-                    &:focus-within {
-                        background: var(--skin-color);
-                        transform: translateY(-3px);
-                    }
+    .ct-channel a {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 1.1rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--hw-line);
+        color: var(--hw-ink);
+        transition: color 0.4s ease;
 
-                    a {
-                        display: grid;
-                        place-items: center;
-                        width: 100%;
-                        height: 100%;
+        &:focus-visible {
+            outline: 2px solid var(--hw-accent-soft);
+            outline-offset: 4px;
+        }
+    }
 
-                        &:focus-visible {
-                            outline: 2px solid #fff;
-                            outline-offset: -6px;
-                        }
-                    }
+    .ct-channel-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 48px;
+        font-size: 1.1rem;
+        color: var(--hw-ink);
+        background: var(--hw-line-soft);
+        clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+        transition: background 0.4s ease, color 0.4s ease;
+    }
 
-                    .card-icon {
-                        width: 100%;
-                        text-align: center;
-                        font-size: 18px;
-                        color: #fff;
-                    }
-                }
-            }
+    .ct-channel-text {
+        display: grid;
+        gap: 0.15rem;
+        min-width: 0;
+        transition: transform 0.6s var(--hw-ease);
+    }
 
-            .hover-section {
-                position: absolute;
-                top: 0;
-                left: -4rem;
+    .ct-channel-label {
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+    }
 
-                img {
-                    width: 4rem;
-                    transform: rotate(-160deg);
-                }
+    .ct-channel-value {
+        font-family: var(--display-font);
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        overflow-wrap: anywhere;
+    }
 
-                span {
-                    position: relative;
-                    display: inline-block;
-                    top: -0.5rem;
-                    left: -2rem;
-                    color: var(--secondary-color);
-                    transform: rotate(-15deg);
-                }
-            }
+    .ct-channel-arrow {
+        display: grid;
+        width: 1.5rem;
+        color: var(--hw-muted);
+        transition: transform 0.5s var(--hw-ease), color 0.4s ease;
+
+        svg {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    .ct-channel a:hover,
+    .ct-channel a:focus-visible {
+        .ct-channel-icon {
+            background: var(--hw-accent);
+            color: #fff;
+        }
+
+        .ct-channel-text {
+            transform: translateX(6px);
+        }
+
+        .ct-channel-arrow {
+            color: var(--hw-accent-soft);
+            transform: translate(3px, -3px);
+        }
+    }
+
+    /* ---------- Person ---------- */
+    .ct-person {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 1.25rem;
+        margin-top: 2.25rem;
+    }
+
+    .ct-person-edge {
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(121, 67, 230, 0.7), var(--hw-line) 45%, rgba(121, 67, 230, 0.35));
+        @include hw-chamfer(16px);
+    }
+
+    .ct-person-media {
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: var(--hw-panel);
+        @include hw-chamfer(15px);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+    }
+
+    .ct-person-text {
+        display: grid;
+        gap: 0.2rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+
+        strong {
+            font-family: var(--display-font);
+            font-size: 1.1rem;
+            color: var(--hw-ink);
+        }
+
+        .ct-time {
+            margin-top: 0.4rem;
+            color: var(--hw-text);
         }
     }
 
     /* ---------- Form panel ---------- */
-    .form-panel {
+    .ct-panel-wrap {
+        min-width: 0;
+    }
+
+    .ct-panel {
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(121, 67, 230, 0.6), var(--hw-line) 45%, rgba(121, 67, 230, 0.3));
+        @include hw-chamfer(28px);
+    }
+
+    .ct-panel-body {
         --mx: 50%;
         --my: 50%;
 
-        padding: 1px;
-        background: linear-gradient(
-            135deg,
-            rgba(var(--c-rgb), 0.55),
-            rgba(255, 255, 255, 0.05) 45%,
-            rgba(var(--c-rgb), 0.28)
-        );
-        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
-    }
-
-    .form-panel-body {
         position: relative;
         overflow: hidden;
-        padding: 36px 34px 30px;
+        padding: clamp(1.75rem, 4vw, 3rem);
         background:
-            radial-gradient(420px circle at 100% 0%, rgba(var(--c-rgb), 0.16), transparent 60%),
-            linear-gradient(145deg, #14141f 0%, #0b0b13 100%);
-        clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, $cut 100%, 0 calc(100% - #{$cut}));
+            radial-gradient(520px circle at 100% 0%, var(--hw-glow), transparent 60%),
+            var(--hw-panel);
+        @include hw-chamfer(27px);
 
         // cursor spotlight
         &::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(340px circle at var(--mx) var(--my), rgba(var(--c-rgb), 0.12), transparent 70%);
             pointer-events: none;
+            background: radial-gradient(360px circle at var(--mx) var(--my), var(--hw-glow), transparent 70%);
+            opacity: 0.6;
         }
 
-        form { position: relative; }
+        >* {
+            position: relative;
+        }
     }
 
-    .input-container {
-        & + .input-container { margin-top: 20px; }
+    // Panther claw marks, same motif as the footer and CTA card
+    .ct-claw {
+        position: absolute !important;
+        right: 28px;
+        bottom: 0;
+        width: 120px;
+        height: 100px;
+        pointer-events: none;
+        opacity: 0.5;
+        background: repeating-linear-gradient(115deg, transparent 0 12px, rgba(121, 67, 230, 0.55) 12px 14px, transparent 14px 26px);
+        -webkit-mask-image: linear-gradient(20deg, #000 0%, transparent 70%);
+        mask-image: linear-gradient(20deg, #000 0%, transparent 70%);
+    }
 
-        .form-label {
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #c4c4cf;
+    .ct-panel-title {
+        font-family: var(--display-font);
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        color: var(--hw-ink);
+        margin-bottom: 0.4rem;
+    }
+
+    .ct-panel-hint {
+        margin-bottom: 2rem;
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+    }
+
+    /* ---------- Fields: underline + floating label ---------- */
+    .ct-field {
+        position: relative;
+
+        &+.ct-field {
+            margin-top: 1.75rem;
+        }
+    }
+
+    .ct-input {
+        display: block;
+        width: 100%;
+        padding: 1.6rem 0 0.6rem;
+        font: inherit;
+        font-size: 1.02rem;
+        color: var(--hw-ink);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--hw-line);
+        border-radius: 0;
+        outline: none;
+        transition: border-color 0.4s ease;
+
+        &:hover {
+            border-bottom-color: var(--hw-muted);
+        }
+    }
+
+    textarea.ct-input {
+        min-height: 7.5rem;
+        resize: vertical;
+    }
+
+    .ct-label {
+        position: absolute;
+        left: 0;
+        top: 1.3rem;
+        max-width: 100%;
+        color: var(--hw-muted);
+        pointer-events: none;
+        transform-origin: 0 0;
+        transition: transform 0.35s var(--hw-ease), color 0.35s ease;
+    }
+
+    .ct-input:focus~.ct-label,
+    .ct-input:not(:placeholder-shown)~.ct-label {
+        transform: translateY(-1.15rem) scale(0.78);
+        color: var(--hw-accent-soft);
+    }
+
+    // accent line that draws in on focus
+    .ct-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--hw-accent), var(--hw-accent-soft));
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 0.6s var(--hw-ease);
+    }
+
+    .ct-input:focus~.ct-bar {
+        transform: scaleX(1);
+    }
+
+    .ct-field.has-error {
+        .ct-input {
+            border-bottom-color: #ff6b6b;
         }
 
-        .form-control {
-            padding: 13px 16px;
-            color: #fff;
-            font-size: 0.98rem;
-            background-color: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 2px solid rgba(var(--c-rgb), 0.5);
-            border-radius: 0;
-            box-shadow: none;
-            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-
-            &::placeholder { color: #6b6b78; }
-
-            &:hover { border-color: rgba(255, 255, 255, 0.22); border-left-color: var(--skin-color); }
-
-            &:focus {
-                color: #fff;
-                background-color: rgba(var(--c-rgb), 0.07);
-                border-color: rgba(var(--c-rgb), 0.6);
-                border-left-color: var(--skin-color);
-                box-shadow: 0 0 0 3px rgba(var(--c-rgb), 0.18);
-            }
-
-            &.is-invalid {
-                background-image: none;
-                padding-right: 16px;
-                border-color: rgba(255, 99, 99, 0.55);
-                border-left-color: #ff6363;
-
-                &:focus { box-shadow: 0 0 0 3px rgba(255, 99, 99, 0.18); }
-            }
-        }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .invalid-feedback {
-            display: block;
-            margin-top: 6px;
-            font-size: 0.82rem;
+        .ct-label {
             color: #ff8585;
         }
     }
 
-    .form-actions {
+    .ct-error {
+        margin-top: 0.5rem;
+        font-size: 0.82rem;
+        color: #ff8585;
+    }
+
+    /* ---------- Project type chips ---------- */
+    .ct-types {
+        margin: 2rem 0 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+
+        legend {
+            padding: 0;
+            margin-bottom: 0.9rem;
+            font-size: var(--small-font-size);
+            color: var(--hw-muted);
+        }
+    }
+
+    .ct-chips {
         display: flex;
-        align-items: center;
         flex-wrap: wrap;
-        gap: 16px;
-        margin-top: 28px;
+        gap: 0.6rem;
+    }
 
-        .button {
-            padding: 14px 34px;
-            border: none;
-            border-radius: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-            transition: filter 0.3s ease, transform 0.3s ease;
+    .ct-chip {
+        position: relative;
+        cursor: pointer;
 
-            .button-icon { transition: transform 0.3s ease; }
-
-            &:hover {
-                filter: brightness(1.12);
-                transform: translateY(-2px);
-
-                .button-icon { transform: translate(3px, -3px); }
-            }
-
-            &:focus-visible {
-                outline: 2px solid #fff;
-                outline-offset: -5px;
-            }
+        span {
+            display: inline-block;
+            padding: 0.5rem 1.1rem;
+            border: 1px solid var(--hw-line);
+            border-radius: 99px;
+            font-size: 0.88rem;
+            color: var(--hw-text);
+            transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
         }
 
-        .form-note {
-            font-size: 0.82rem;
-            color: #8a8a96;
+        &:hover span {
+            border-color: var(--hw-accent);
+        }
+
+        input:checked+span {
+            background: var(--hw-accent);
+            border-color: var(--hw-accent);
+            color: #fff;
+        }
+
+        input:focus-visible+span {
+            outline: 2px solid var(--hw-accent-soft);
+            outline-offset: 3px;
+        }
+    }
+
+    /* ---------- Actions ---------- */
+    .ct-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+        margin-top: 2.25rem;
+    }
+
+    .ct-note {
+        font-size: 0.82rem;
+        color: var(--hw-muted);
+    }
+
+    .ct-status {
+        min-height: 1.4em;
+        margin-top: 1.25rem;
+        font-size: var(--small-font-size);
+        line-height: 1.6;
+        color: var(--hw-text);
+
+        a {
+            color: var(--hw-accent-soft);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
     }
 }
 
-// "Hover Me" hint makes no sense without hover: show the social buttons instead
-@media (hover: none) {
-    .contact-container .contact-content .left-content {
-        .hover-section { display: none; }
+/* ---------- Light mode ---------- */
+body.light .ct {
+    background-color: var(--hw-surface);
 
-        .img-inner::after { opacity: 1; }
+    // depth shadow follows the angled corners
+    .ct-panel-wrap {
+        filter: drop-shadow(0 28px 40px rgba(30, 15, 80, 0.16));
+    }
 
-        .social-links {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+    .ct-panel-body::before {
+        opacity: 0.35;
+    }
+
+    .ct-badge-dot {
+        background: #1fa971;
+    }
+
+    .ct-label {
+        color: var(--hw-muted);
+    }
+
+    .ct-input:focus~.ct-label,
+    .ct-input:not(:placeholder-shown)~.ct-label {
+        color: var(--hw-accent);
+    }
+
+    .ct-field.has-error {
+
+        .ct-label,
+        .ct-error {
+            color: #c62f2f;
+        }
+
+        .ct-input {
+            border-bottom-color: #c62f2f;
         }
     }
-}
 
-/* ---------- Light theme ---------- */
-body.light {
-    .contact {
-        background: var(--white-color);
-
-        .contact-container {
-            .form-panel-body {
-                background:
-                    radial-gradient(420px circle at 100% 0%, rgba(var(--c-rgb), 0.1), transparent 60%),
-                    #fff;
-            }
-
-            .input-container {
-                .form-label { color: var(--skin-color); }
-
-                .form-control {
-                    color: #111;
-                    background-color: var(--white-color);
-                    border-color: rgba(0, 0, 0, 0.12);
-                    border-left-color: rgba(var(--c-rgb), 0.5);
-
-                    &::placeholder { color: #999; }
-                    &:focus { background-color: #fff; color: #111; }
-                }
-            }
-
-            .form-actions .form-note { color: #777; }
-        }
+    .ct-status a {
+        color: var(--hw-accent);
     }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 992px) {
-    .contact-container {
-        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-        column-gap: 2.5rem;
-    }
-}
+@media (max-width: 900px) {
+    .ct {
+        .ct-body {
+            grid-template-columns: 1fr;
+            row-gap: 3rem;
+        }
 
-@media (max-width: 768px) {
-    .contact-container {
-        grid-template-columns: minmax(0, 460px);
-        row-gap: 3rem;
-
-        .contact-content .left-content .hover-section { left: -1rem; }
+        .ct-side {
+            position: static;
+        }
     }
 }
 
 @media (max-width: 576px) {
-    .contact-container {
-        grid-template-columns: minmax(0, 1fr);
-        padding-left: 15px;
-        padding-right: 15px;
-
-        .contact-content {
-            .left-content {
-                .hover-section {
-                    left: 0;
-
-                    span {
-                        top: -1.5rem;
-                        left: -1.5rem;
-                    }
-
-                    img {
-                        transform: rotate(-140deg);
-                    }
-                }
+    .ct {
+        .ct-actions {
+            .button {
+                width: 100%;
+                justify-content: center;
             }
         }
 
-        .form-panel-body { padding: 26px 20px 24px; }
-    }
-}
-
-@media screen and (max-width: 350px) {
-    .contact-container {
-        row-gap: 1.5rem;
-
-        .contact-content {
-            .left-content .img-content {
-                margin: 0 auto 1rem;
-                max-width: 200px;
-            }
-
-            .social-links {
-                gap: 5px;
-
-                .social-link { width: 38px; height: 43px; }
-            }
+        .ct-person {
+            grid-template-columns: 80px minmax(0, 1fr);
         }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-container {
-        .left-content .img-inner img,
-        .left-content .img-claw,
-        .left-content .social-links,
-        .form-actions .button,
-        .form-actions .button .button-icon { transition: none; }
+    .ct {
+        .ct-badge-dot {
+            animation: none;
+        }
+
+        .ct-channel a,
+        .ct-channel-icon,
+        .ct-channel-text,
+        .ct-channel-arrow,
+        .ct-label,
+        .ct-bar,
+        .ct-chip span {
+            transition: none;
+        }
     }
 }

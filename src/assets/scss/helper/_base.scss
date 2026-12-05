@@ -124,8 +124,31 @@ body.light {
 
 
 /*=============== MAIN ===============*/
+/*=============== APP SHELL ===============*/
+// The header is fixed. This column makes the footer always sit at the bottom:
+// on a short page it sticks to the bottom of the screen, on a long page it follows the content.
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  >.main {
+    flex: 1 0 auto;
+  }
+
+  >.footer {
+    flex-shrink: 0;
+  }
+}
+
 .main {
   overflow-x: clip;
+
+  // The decorative glows (Technology, Qualification, About art) are bigger than their
+  // sections. Clip them at the bottom of <main> so they cannot add empty scroll space
+  // below the footer. `clip` (unlike `hidden`) keeps position: sticky working.
+  overflow-y: clip;
 }
 
 /*===== Home Section =====*/
@@ -259,6 +282,15 @@ body.light {
   }
 }
 
+body.light {
+  .button {
+    &.button-ghost {
+      color: var(--secondary-color);
+      border: 1px solid var(--secondary-color);
+    }
+  }
+}
+
 .gradient-text {
   background: linear-gradient(90deg, var(--skin-color) 10%, #be7dfb 50%);
   -webkit-background-clip: text;
@@ -266,39 +298,6 @@ body.light {
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
-
-/*===== About Section =====*/
-
-
-/*===== Qualification Section =====*/
-
-
-/*===== Skills Section =====*/
-
-
-/*===== Work Section =====*/
-
-
-/* Active Item Work */
-
-
-/* Portfolio Popup */
-
-
-/*===== Services Section =====*/
-
-
-/* Active Modal*/
-
-
-/*===== Testimonial Section =====*/
-
-
-/* Swiper Class */
-
-
-/*===== Contact Section =====*/
-
 
 /*=============== FOOTER ===============*/
 // Black Panther / vibranium direction, matching the other sections:
@@ -340,12 +339,10 @@ body.light {
       bottom: 0;
       width: 120px;
       height: 100px;
-      background: repeating-linear-gradient(
-        115deg,
-        transparent 0 12px,
-        rgba(var(--f-rgb), 0.5) 12px 14px,
-        transparent 14px 26px
-      );
+      background: repeating-linear-gradient(115deg,
+          transparent 0 12px,
+          rgba(var(--f-rgb), 0.5) 12px 14px,
+          transparent 14px 26px);
       -webkit-mask-image: linear-gradient(20deg, #000 0%, transparent 70%);
       mask-image: linear-gradient(20deg, #000 0%, transparent 70%);
       opacity: 0.6;
@@ -372,12 +369,16 @@ body.light {
       transform: translate(-50%, -50%);
       transition: filter 0.3s ease, transform 0.3s ease;
 
-      svg { transition: transform 0.3s ease; }
+      svg {
+        transition: transform 0.3s ease;
+      }
 
       &:hover {
         filter: brightness(1.15);
 
-        svg { transform: translateY(-3px); }
+        svg {
+          transform: translateY(-3px);
+        }
       }
 
       &:focus-visible {
@@ -487,7 +488,9 @@ body.light {
         #f4f4f8;
 
       .footer-container {
-        .footer-name { color: #111; }
+        .footer-name {
+          color: #111;
+        }
 
         .footer-socials .social-link {
           background: rgba(0, 0, 0, 0.06);
@@ -501,7 +504,9 @@ body.light {
         }
       }
 
-      .footer-copy { color: #444; }
+      .footer-copy {
+        color: #444;
+      }
     }
   }
 }
@@ -518,9 +523,17 @@ body.light {
         text-align: center;
         gap: 20px;
 
-        .footer-brand { align-items: center; }
-        .footer-name { padding-left: 0; }
-        .footer-name::before { display: none; }
+        .footer-brand {
+          align-items: center;
+        }
+
+        .footer-name {
+          padding-left: 0;
+        }
+
+        .footer-name::before {
+          display: none;
+        }
       }
 
       .footer-copy {
@@ -533,9 +546,12 @@ body.light {
 
 @media (prefers-reduced-motion: reduce) {
   .footer .footer-bg {
+
     .footer-top,
     .footer-top svg,
-    .footer-container .footer-socials .social-wrap { transition: none; }
+    .footer-container .footer-socials .social-wrap {
+      transition: none;
+    }
   }
 }
 
@@ -811,6 +827,807 @@ body.light {
           line-height: 1.6;
           margin-bottom: var(--mb-1) !important;
         }
+      }
+    }
+  }
+}
+
+/*=============== HOME: SHARED TOKENS ===============*/
+// Dark theme is built from your existing variables (_variables.scss), so changing
+// --skin-color, --title-color etc. there updates every home section automatically.
+// body.light swaps the same tokens, so each home section is themed from one place.
+
+:root {
+  --hw-ink: var(--title-color); // headings
+  --hw-text: var(--text-color); // body copy
+  --hw-muted: hsl(var(--hue-color), 8%, 62%);
+  --hw-line: var(--line-mid);
+  --hw-line-soft: var(--line-soft);
+  --hw-panel: var(--box-color);
+  --hw-surface: var(--body-color); // page colour behind the home sections
+  --hw-accent: var(--skin-color);
+  --hw-accent-soft: #be7dfb; // same lilac as .gradient-text
+  --hw-glow: rgba(121, 67, 230, 0.22); // fallback
+  --hw-scrim: rgba(8, 7, 16, 0.72);
+  --hw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  :root {
+    --hw-glow: color-mix(in srgb, var(--skin-color) 22%, transparent);
+  }
+}
+
+body.light {
+  --hw-ink: #16132b;
+  --hw-text: #4a4663;
+  --hw-muted: #6e6a86;
+  --hw-line: rgba(22, 19, 43, 0.16);
+  --hw-line-soft: rgba(22, 19, 43, 0.07);
+  --hw-panel: #ffffff;
+  --hw-surface: #f5f3fb; // light page colour (matches --hw-scrim)
+  --hw-glow: rgba(121, 67, 230, 0.14);
+  --hw-scrim: rgba(245, 243, 251, 0.85);
+
+  @supports (color: color-mix(in srgb, red 50%, blue)) {
+    --hw-glow: color-mix(in srgb, var(--skin-color) 14%, transparent);
+  }
+}
+
+// Angled corner shared by the home sections (matches the CTA card)
+@mixin hw-chamfer($c) {
+  clip-path: polygon(0 0, calc(100% - #{$c}) 0, 100% $c, 100% 100%, $c 100%, 0 calc(100% - #{$c}));
+}
+
+@mixin hw-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Use on content that must stay in the HTML for SEO / screen readers but not on screen
+.sr-only {
+  @include hw-visually-hidden;
+}
+
+/* Thin scroll progress line at the very top of the page */
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--hw-accent), var(--hw-accent-soft));
+}
+
+/*=============== HOME: FEATURED WORK ===============*/
+// Default = vertical list (mobile, tablet, reduced motion, no JS).
+// `.is-3d` is added by GSAP on desktop and turns the section into the pinned 3D tunnel.
+
+@keyframes fwInfoIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+
+.fw {
+  --fw-veil: rgba(9, 8, 18, 0.72);
+  --fw-edge: linear-gradient(135deg, rgba(121, 67, 230, 0.7), rgba(255, 255, 255, 0.08) 45%, rgba(121, 67, 230, 0.35));
+
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  color: var(--hw-text);
+
+  /* ---------- Heading ---------- */
+  .fw-head {
+    width: min(100% - 3rem, 1250px);
+    margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .fw-title {
+    font-family: var(--display-font);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--hw-ink);
+    margin-bottom: 1rem;
+  }
+
+  .fw-lede {
+    max-width: 52ch;
+    line-height: 1.8;
+    color: var(--hw-text);
+  }
+
+  /* 3D-only layers are hidden in list mode */
+  .fw-bgtext,
+  .fw-info,
+  .fw-progress {
+    display: none;
+  }
+
+  /* ---------- Frames (list mode) ---------- */
+  .fw-viewport,
+  .fw-camera {
+    position: static;
+  }
+
+  .fw-world {
+    list-style: none;
+    width: min(100% - 3rem, 1100px);
+    margin: 0 auto;
+    display: grid;
+    gap: clamp(3rem, 7vw, 5rem);
+  }
+
+  .fw-frame {
+    position: relative;
+  }
+
+  .fw-edge {
+    display: block;
+    padding: 1px;
+    aspect-ratio: 16 / 10;
+    background: var(--fw-edge);
+    @include hw-chamfer(18px);
+  }
+
+  .fw-media {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(var(--h, 260) 55% 20%), hsl(calc(var(--h, 260) + 40) 65% 38%));
+    @include hw-chamfer(17px);
+
+    // Focus ring drawn inside, because clip-path would cut off an outline
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      pointer-events: none;
+    }
+  }
+
+  .fw-edge:focus-visible {
+    outline: none;
+
+    .fw-media::after {
+      border-color: var(--hw-accent-soft);
+    }
+  }
+
+  .fw-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fw-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--fw-veil);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fw-caption {
+    padding-top: 1.25rem;
+
+    h3 {
+      font-family: var(--display-font);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: var(--hw-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .fw-caption-text {
+      max-width: 60ch;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .fw-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--small-font-size);
+    color: var(--hw-muted);
+
+    span+span {
+      position: relative;
+      padding-left: 1.25rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 0.5rem;
+        height: 1px;
+        background: var(--hw-line);
+      }
+    }
+  }
+
+  .fw-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--hw-line);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      color: var(--hw-text);
+    }
+  }
+
+  /* =====================================================
+     3D MODE (desktop)
+  ===================================================== */
+  &.is-3d {
+    padding: 0;
+
+    .fw-pin {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    /* Huge outlined word behind the frames, drifts sideways for depth */
+    .fw-bgtext {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 46%;
+      z-index: 0;
+      transform: translateY(-50%);
+      font-family: var(--display-font);
+      font-weight: 800;
+      font-size: clamp(8rem, 22vw, 22rem);
+      line-height: 1;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--hw-line);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .fw-head {
+      position: absolute;
+      top: clamp(5.5rem, 12vh, 7.5rem);
+      left: 0;
+      right: 0;
+      z-index: 6;
+      margin: 0 auto;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      pointer-events: none;
+
+      .fw-title {
+        font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+        margin: 0;
+      }
+
+      .fw-lede {
+        @include hw-visually-hidden;
+      }
+
+      .fw-all {
+        pointer-events: auto;
+      }
+    }
+
+    .fw-viewport {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      perspective: 1400px;
+      perspective-origin: 50% 45%;
+    }
+
+    .fw-camera {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .fw-world {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      margin: 0;
+      transform-style: preserve-3d;
+    }
+
+    .fw-frame {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      height: clamp(220px, 42vh, 440px);
+      aspect-ratio: 16 / 10;
+      opacity: 0;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .fw-card {
+      height: 100%;
+    }
+
+    .fw-edge {
+      height: 100%;
+      aspect-ratio: auto;
+      @include hw-chamfer(28px);
+    }
+
+    .fw-media {
+      @include hw-chamfer(27px);
+    }
+
+    // Text lives in .fw-info in this mode; keep the caption for screen readers only
+    .fw-caption {
+      @include hw-visually-hidden;
+    }
+
+    .fw-info {
+      display: block;
+      position: absolute;
+      z-index: 6;
+      left: max(1.5rem, calc((100vw - 1250px) / 2));
+      bottom: clamp(1.5rem, 5vh, 3rem);
+      width: min(560px, 46vw);
+      pointer-events: none;
+
+      // soft scrim so text stays readable when a frame flies past behind it
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -3rem -4rem -3rem -3rem;
+        z-index: -1;
+        background: radial-gradient(closest-side, var(--hw-scrim), transparent);
+      }
+
+      .button {
+        pointer-events: auto;
+        margin-top: 1.5rem;
+      }
+    }
+
+    .fw-info-inner {
+      animation: fwInfoIn 0.8s var(--hw-ease) both;
+    }
+
+    .fw-info-title {
+      font-family: var(--display-font);
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--hw-ink);
+      margin-bottom: 0.9rem;
+    }
+
+    .fw-info-text {
+      max-width: 48ch;
+      line-height: 1.7;
+      margin-bottom: 1.1rem;
+    }
+
+    .fw-progress {
+      position: absolute;
+      z-index: 6;
+      right: clamp(1.25rem, 3vw, 3rem);
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 0.9rem;
+
+      .fw-count {
+        font-family: var(--display-font);
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+      }
+
+      .fw-progress-track {
+        position: relative;
+        display: block;
+        width: 2px;
+        height: 34vh;
+        background: var(--hw-line);
+        overflow: hidden;
+      }
+
+      .fw-progress-fill {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, var(--hw-accent), var(--hw-accent-soft));
+        transform: scaleY(0);
+        transform-origin: 50% 0;
+      }
+    }
+  }
+}
+
+/* ---------- Light mode ---------- */
+body.light .fw {
+  background-color: var(--hw-surface);
+  --fw-veil: rgba(245, 243, 251, 0.78);
+  --fw-edge: linear-gradient(135deg, rgba(121, 67, 230, 0.6), rgba(22, 19, 43, 0.14) 45%, rgba(121, 67, 230, 0.3));
+
+  // Soft depth shadow follows the angled corners (drop-shadow respects clip-path of children)
+  &.is-3d .fw-frame {
+    filter: drop-shadow(0 28px 36px rgba(30, 15, 80, 0.22));
+  }
+
+  .fw-tags li {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ---------- Short desktop screens ---------- */
+@media (min-width: 901px) and (max-height: 700px) {
+  .fw.is-3d {
+    .fw-frame {
+      height: 36vh;
+    }
+
+    .fw-info-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    .fw-info-text {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .fw .fw-all {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw .fw-info-inner {
+    animation: none;
+  }
+}
+
+/*=============== HOME: INTRO (replaces inline About) ===============*/
+
+.hi {
+  position: relative;
+  padding: clamp(6rem, 12vw, 11rem) 0 clamp(5rem, 9vw, 8rem);
+  overflow-x: clip;
+
+  .hi-glow {
+    position: absolute;
+    top: 8%;
+    right: -12%;
+    width: min(60vw, 760px);
+    height: 70%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--hw-glow), transparent 75%);
+    filter: blur(30px);
+  }
+
+  .hi-container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 3rem, 1250px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .hi-statement {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4.1vw, 3.6rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--hw-ink);
+    margin-bottom: 2rem;
+  }
+
+  .hi-support {
+    max-width: 52ch;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--hw-text);
+  }
+
+  .hi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  /* ---------- Portrait ---------- */
+  .hi-figure {
+    margin: 0;
+    padding-top: 0.5rem;
+
+    .hi-figure-edge {
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(121, 67, 230, 0.7), var(--hw-line) 45%, rgba(121, 67, 230, 0.35));
+      @include hw-chamfer(28px);
+    }
+
+    .hi-figure-media {
+      overflow: hidden;
+      aspect-ratio: 4 / 5.2;
+      background: var(--hw-panel);
+      @include hw-chamfer(27px);
+    }
+
+    .hi-figure-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    figcaption {
+      display: grid;
+      gap: 0.15rem;
+      margin-top: 1.1rem;
+
+      strong {
+        font-family: var(--display-font);
+        font-size: 1.1rem;
+        color: var(--hw-ink);
+      }
+
+      span {
+        font-size: var(--small-font-size);
+        color: var(--hw-muted);
+      }
+    }
+  }
+
+  /* ---------- Principles ---------- */
+  .hi-principles {
+    grid-column: 1 / -1;
+    margin-top: clamp(4rem, 8vw, 7rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .hi-principle {
+    position: relative;
+    padding-top: 1.75rem;
+
+    .hi-principle-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--hw-accent), var(--hw-line));
+      transform-origin: 0 50%;
+    }
+
+    h3 {
+      font-family: var(--display-font);
+      font-size: 1.3rem;
+      color: var(--hw-ink);
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      max-width: 34ch;
+      line-height: 1.7;
+      color: var(--hw-text);
+    }
+  }
+}
+
+/* ---------- Light mode ---------- */
+body.light .hi {
+  background-color: var(--hw-surface);
+}
+
+@media (max-width: 900px) {
+  .hi {
+    .hi-container {
+      grid-template-columns: 1fr;
+      row-gap: 3rem;
+    }
+
+    .hi-figure {
+      max-width: 380px;
+    }
+
+    .hi-principles {
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+      margin-top: 1rem;
+    }
+  }
+}
+
+/*=============== HOME: PROCESS ===============*/
+
+.hp {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+
+  .hp-container {
+    width: min(100% - 3rem, 1250px);
+    margin-inline: auto;
+  }
+
+  .hp-head {
+    max-width: 720px;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .hp-title {
+    font-family: var(--display-font);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hp-lede {
+    max-width: 52ch;
+    line-height: 1.8;
+    color: var(--hw-text);
+  }
+
+  .hp-list {
+    --p: 0;
+    position: relative;
+  }
+
+  .hp-rail {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--hw-line);
+
+    .hp-rail-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--hw-accent), var(--hw-accent-soft));
+      transform: scaleX(var(--p));
+      transform-origin: 0 50%;
+    }
+  }
+
+  .hp-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .hp-step {
+    position: relative;
+    padding-top: 2.6rem;
+    opacity: 0.4;
+    transition: opacity 0.7s var(--hw-ease);
+
+    // Diamond node on the rail (same marker as the footer name)
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1px;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--hw-line);
+      background: var(--hw-surface);
+      transform: rotate(45deg) scale(0.75);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.6s var(--hw-ease);
+    }
+
+    &.is-active {
+      opacity: 1;
+
+      &::before {
+        background: var(--hw-accent);
+        border-color: var(--hw-accent);
+        box-shadow: 0 0 16px var(--hw-glow);
+        transform: rotate(45deg) scale(1);
+      }
+    }
+
+    .hp-step-no {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-family: var(--display-font);
+      font-size: var(--small-font-size);
+      color: var(--hw-accent-soft);
+    }
+
+    h3 {
+      font-family: var(--display-font);
+      font-size: 1.5rem;
+      color: var(--hw-ink);
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      max-width: 30ch;
+      line-height: 1.7;
+      color: var(--hw-text);
+    }
+  }
+}
+
+body.light .hp {
+  background-color: var(--hw-surface);
+
+  .hp-step .hp-step-no {
+    color: var(--hw-accent);
+  }
+}
+
+@media (max-width: 900px) {
+  .hp {
+    .hp-rail {
+      top: 0;
+      bottom: 0;
+      right: auto;
+      left: 7px;
+      width: 1px;
+      height: auto;
+
+      .hp-rail-fill {
+        background: linear-gradient(180deg, var(--hw-accent), var(--hw-accent-soft));
+        transform: scaleY(var(--p));
+        transform-origin: 50% 0;
+      }
+    }
+
+    .hp-steps {
+      grid-template-columns: 1fr;
+      row-gap: 2.5rem;
+    }
+
+    .hp-step {
+      padding: 0 0 0 2.6rem;
+
+      &::before {
+        top: 0.3rem;
       }
     }
   }
