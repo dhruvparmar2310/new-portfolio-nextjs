@@ -1,17 +1,28 @@
 import { Html, Head, Main, NextScript } from 'next/document'
 
-// Runs before first paint: puts the saved theme (cookie) on <body>, so pages never flash the wrong theme.
-const themeScript = `
-  var light = /(?:^|;\\s*)theme-mode=true/.test(document.cookie);
-  document.body.classList.add(light ? 'light' : 'dark');
-`
-
-export default function Document () {
+export default function Document() {
   return (
-    <Html lang='en'>
-      <Head />
+    <Html lang="en">
+      <Head>
+        <link rel="manifest" href="/manifest.json" />
+
+        <link
+          rel="icon"
+          href="/favicon.ico"
+        />
+
+        <link
+          rel="apple-touch-icon"
+          href="/logo192.png"
+        />
+
+        <meta
+          name="theme-color"
+          content="#51289B"
+        />
+      </Head>
+
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Main />
         <NextScript />
       </body>
